@@ -42,3 +42,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated Python environments and test caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local source assets, internal drafts and generated review files
+/workdir/
+/output/
+/.playwright-cli/
+/docs/b2b-order-terms-first-draft.md
+/public/images/References/
+/public/images/aligned_model-aligned.png
+/public/images/aligned_photo-aligned.png
