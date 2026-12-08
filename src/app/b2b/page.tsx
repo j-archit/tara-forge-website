@@ -41,15 +41,21 @@ function GalleryReference({ galleryId, image, priority = false }: { galleryId?: 
   }
 
   return (
-    <Image
+    <picture className="block h-full w-full">
+      {photo.src === "/images/b2b/bcc-bag-tag-cutout.webp" && (
+        <source type="image/webp" srcSet="/images/performance/bcc-bag-tag-256.webp 256w, /images/performance/bcc-bag-tag-384.webp 384w, /images/b2b/bcc-bag-tag-cutout.webp 688w" sizes="(min-width: 1024px) 240px, (min-width: 640px) 202px, 156px" />
+      )}
+      <Image
       src={photo.src}
       alt={photo.alt}
       width={photo.width}
       height={photo.height}
-      priority={priority}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       sizes="(min-width: 1024px) 520px, (min-width: 640px) 50vw, 100vw"
       className={photo.fit === "cover" ? "h-full w-full object-cover" : "h-full w-full object-contain p-6 drop-shadow-[0_18px_20px_rgba(0,0,0,0.35)] sm:p-8"}
     />
+    </picture>
   );
 }
 

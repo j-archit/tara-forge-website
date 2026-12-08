@@ -33,7 +33,7 @@ export function ManualIntake() {
 
   return (
     <motion.div 
-      initial={{ opacity: 0, scale: 0.9 }}
+      initial={false}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       className="absolute inset-0 flex items-start justify-center p-4 pt-4 sm:pt-12 lg:items-center lg:pt-0"
@@ -45,7 +45,8 @@ export function ManualIntake() {
         
         <h2 className="text-2xl font-semibold text-slate-50 mb-3">Request a <span className="text-brand-gold">Quote</span></h2>
         <p className="text-slate-400 text-sm leading-relaxed mb-8">
-          Email your design file and a few project details, or message us on WhatsApp to discuss your idea.
+          Email your design file and project details, or message us on WhatsApp.
+          No 3D file yet? Tell us about your idea and we&apos;ll discuss what&apos;s possible.
         </p>
 
         <div className="space-y-4">

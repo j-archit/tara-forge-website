@@ -19,6 +19,7 @@ export function HeroTransformation() {
   const direction = React.useRef(1);
   const resumeTimer = React.useRef<number | null>(null);
   const prefersReducedMotion = React.useRef(false);
+  const autoplayEnabled = React.useRef(false);
   const scene = React.useRef<HTMLDivElement>(null);
 
   const cancelResume = React.useCallback(() => {
@@ -28,7 +29,7 @@ export function HeroTransformation() {
 
   const scheduleResume = React.useCallback(() => {
     cancelResume();
-    if (prefersReducedMotion.current) return;
+    if (prefersReducedMotion.current || !autoplayEnabled.current) return;
     resumeTimer.current = window.setTimeout(() => {
       resumeTimer.current = null;
       setPlaying(true);
@@ -38,11 +39,14 @@ export function HeroTransformation() {
   React.useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     prefersReducedMotion.current = preference.matches;
-    setPlaying(!preference.matches);
+    // Keep the initial mobile image stable and avoid continuous reveal paints
+    // during loading. Visitors can opt into motion with the existing Play control.
+    autoplayEnabled.current = !preference.matches && window.matchMedia("(min-width: 1024px) and (hover: hover)").matches;
+    setPlaying(autoplayEnabled.current);
     const change = () => {
       prefersReducedMotion.current = preference.matches;
       if (preference.matches) { cancelResume(); setPlaying(false); }
-      else setPlaying(true);
+      else setPlaying(autoplayEnabled.current);
     };
     preference.addEventListener("change", change);
     return () => preference.removeEventListener("change", change);
@@ -179,7 +183,7 @@ export function HeroTransformation() {
       </div>
       <figcaption className={styles.caption}>
         <span id="hero-transform-hint">Drag to compare the generated model render with the finished print.</span>
-        <button type="button" onClick={() => { cancelResume(); setPlaying(value => !value); }} aria-label={playing ? "Pause reveal animation" : "Play reveal animation"} aria-pressed={playing}>
+        <button type="button" onClick={() => { cancelResume(); autoplayEnabled.current = !playing; setPlaying(!playing); }} aria-label={playing ? "Pause reveal animation" : "Play reveal animation"} aria-pressed={playing}>
           {playing ? "Pause" : "Play"} <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span>
         </button>
       </figcaption>

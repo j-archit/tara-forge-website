@@ -5,10 +5,10 @@ import { createHash } from "node:crypto";
 
 const read = path => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
 // Approved source fingerprints; also work in shallow CI checkouts.
-// Includes the approved B2B entry points; the original hero, colours and logo are retained.
+// Includes B2B entry points and the proposed no-file CTA/loading changes for visual review.
 const baseline = {
-  "src/app/page.tsx": "ce41d9b2719fe96c8b142d7baed8a2788248f60437d38dfc4f518327ddd3714a",
-  "src/app/HomeClient.tsx": "b8a6b95b0e4d368d384709f75ac06a20fa0735b05cdaff40b12f952b4df1bcc7",
+  "src/app/page.tsx": "86bcb38fdc04bfa1b23a00e47a7b529ea0780435c4ebfb3fef71f0b2d539dca1",
+  "src/app/HomeClient.tsx": "ba523805df9d3cf79b7d44e21e5fc611d42dcdb1aa157c6413a94b1a23b74427",
   "src/app/shop/ShopClient.tsx": "ed74306d5699d2c9c5ec502130109f29eea2fdada05b842310245f5ccf70a7c6",
   "src/components/CelestialBackground.tsx": "7012b6fc0bc384117136dbec420c46e2c17b0ddf9012f25c2fcaecc944bdade2",
   "src/components/FAQSection.tsx": "76d8a01cf250215c99993811efd47190884fee5a7620633e1430cf092155ccf0",

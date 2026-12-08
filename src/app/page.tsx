@@ -42,8 +42,10 @@ export default function HomePage() {
                 data-track="hero_primary_cta"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-[var(--brand-glow-gold)] transition hover:bg-brand-gold-bright hover:scale-105"
               >
-                Get a quote
-                <span className="text-xs text-slate-900/80">— email your design</span>
+                <span>Get a quote</span>
+                <span className="text-xs font-medium text-slate-900/80">
+                  <span aria-hidden="true">· </span>Files or ideas welcome
+                </span>
               </Link>
               <Link
                 href="/gallery"

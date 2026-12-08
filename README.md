@@ -38,7 +38,9 @@ npx serve out
 
 Install a Playwright browser once with `npx playwright install chromium` (Windows test runs use installed Edge by default). Browser tests serve `out/` on port 8766. Open the local URL printed by `serve` for manual review. Archivo, IBM Plex Mono and multilingual logo fonts are licensed local WOFF2 assets under `public/fonts/`; builds do not download fonts. The original colours, layout, effects and interactions are retained.
 
-The homepage uses generated WebP variants for the hero and business-printing preview. After replacing their source artwork, run `npm run assets:performance` to regenerate the static sizes; the originals remain available as fallbacks.
+The homepage uses generated WebP variants for the hero and business-printing preview; Team uses responsive portrait variants. The current Gallery entry image also has preview sizes listed in `src/data/gallery-performance-images.json`; other or newly managed images retain their original source, and full-size Gallery viewing is unchanged. After replacing source artwork or adding a preview mapping, run `npm run assets:performance` to regenerate the static sizes; the originals remain available as fallbacks. Mobile comparison animation starts with the Play control; desktop autoplay is retained.
+
+After re-vendoring fonts with `tools/design/install-fonts.mjs`, run `python tools/design/optimize-fonts.py` in an isolated environment containing `fonttools[woff]==4.69.1`. This derives the smaller Latin Archivo file used by the preload and stylesheet, preserving all glyphs and the site's 300–800 weights and 100%/118% widths. Both original and derived files and the OFL licence are committed; normal builds do not need Python or download fonts.
 
 ## Edit content
 

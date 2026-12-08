@@ -16,6 +16,7 @@ export function HeroClient({ children }: { children: React.ReactNode }) {
     <motion.div
       className="mx-auto max-w-2xl text-center sm:text-left"
       {...heroFadeIn}
+      initial={false}
     >
       {children}
     </motion.div>

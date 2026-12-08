@@ -8,6 +8,7 @@ import { fadeIn } from "@/lib/animations";
 import { trackEvent } from "@/lib/analytics";
 import type { GalleryItem } from "@/data/gallery";
 import { galleryPhotosFor } from "@/lib/galleryPhotos";
+import galleryPreviews from "@/data/gallery-performance-images.json";
 
 const widthClasses = { 1: "", 2: "lg:col-span-2", 3: "lg:col-span-3" };
 const heightClasses = { 1: "", 2: "lg:row-span-2", 3: "lg:row-span-3" };
@@ -55,16 +56,21 @@ export function GalleryCard({ item, index, fillTabletRow = false, paused = false
   }, [paused, item.presentation?.autoplay, photos.length, hovered, focusWithin, inView, pageVisible, reducedMotion]);
 
   const current = photos[Math.min(active, photos.length - 1)];
+  // Only known immutable assets have variants. New managed photos keep their
+  // original source until variants are added; the full-size dialog is unchanged.
+  const preview = galleryPreviews.find(photo => photo.source === current?.src);
   const width = item.presentation?.widthSpan ?? 1;
   const height = item.presentation?.heightSpan ?? 1;
   const horizontalAtTablet = fillTabletRow && width > 1;
+  const entrance = fadeIn(index * 0.08);
   const move = (direction: number) => setActive(value => (value + direction + photos.length) % photos.length);
 
   return (
     <motion.article
       ref={cardRef}
       data-gallery-entry={item.id}
-      {...fadeIn(index * 0.08)}
+      {...entrance}
+      initial={index === 0 ? false : entrance.initial}
       onViewportEnter={() => trackEvent("gallery_item_view", "engagement", item.title, undefined, { category: item.category })}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -88,15 +94,22 @@ export function GalleryCard({ item, index, fillTabletRow = false, paused = false
             onClick={event => onOpen(Math.min(active, photos.length - 1), event.currentTarget)}
             className={`absolute inset-0 cursor-zoom-in rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold ${current.framed ? "overflow-hidden" : "overflow-visible"}`}
           >
-            <Image
+            <picture>
+              {preview && (
+                <source type="image/webp" srcSet={[...preview.widths.map(width => `/images/performance/${preview.name}-${width}.webp ${width}w`), `${preview.source} ${preview.originalWidth}w`].join(", ")} sizes={width === 1 ? "(max-width: 640px) calc(100vw - 98px), (max-width: 1024px) 40vw, 360px" : "(max-width: 640px) calc(100vw - 98px), 60vw"} />
+              )}
+              <Image
               key={current.src}
               src={current.src}
               alt={current.alt}
               fill
+              loading={index === 0 && active === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 && active === 0 ? "high" : "auto"}
               sizes={width === 3 ? "(max-width: 1024px) 100vw, 90vw" : width === 2 ? "(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 60vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
               className={current.fit === "cover" ? "object-cover" : "object-contain"}
               style={{ objectPosition: `${current.focusX}% ${current.focusY}%`, transform: `scale(${current.zoom})`, transformOrigin: `${current.focusX}% ${current.focusY}%`, maskImage: current.edgeFade ? "radial-gradient(ellipse 74% 76% at center, black 58%, transparent 100%), linear-gradient(to bottom, black 75%, transparent 100%)" : undefined, maskComposite: current.edgeFade ? "intersect" : undefined }}
-            />
+              />
+            </picture>
             <span className="pointer-events-none absolute right-2 top-2 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/85 px-3 py-2 text-[10px] font-semibold text-slate-100 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 motion-reduce:transition-none">
               <Expand className="size-3.5" aria-hidden="true" /> View project
             </span>

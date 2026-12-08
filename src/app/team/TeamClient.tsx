@@ -16,7 +16,7 @@ export function TeamClient() {
       {/* Hero Header */}
       <section className="relative overflow-hidden pt-24 pb-12 sm:pt-32 sm:pb-20">
         <div className="section-max-width px-6 lg:px-4">
-          <motion.div {...fadeIn(0.05)} className="text-center sm:text-left">
+          <motion.div {...fadeIn(0.05)} initial={false} className="text-center sm:text-left">
             <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-8 group justify-center sm:justify-start">
               <div className="flex items-center gap-3">
                 <span className="h-px w-10 bg-brand-gold/50" />
@@ -45,20 +45,26 @@ export function TeamClient() {
             {/* Founder Card */}
             <motion.div 
               {...fadeIn(0.1)}
+              initial={false}
               className="group relative overflow-hidden rounded-3xl border border-slate-800/80 bg-slate-900/30 p-8 transition-all hover:border-brand-gold/30 shadow-[0_15px_50px_-15px_rgba(0,0,0,0.5)]"
             >
               <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
                 
                 {/* Founder portrait */}
                 <div className="founder-portrait relative w-48 shrink-0 self-center">
-                  <Image
+                  <picture>
+                    <source type="image/webp" srcSet="/images/performance/archit-portrait-400.webp 400w, /images/performance/archit-portrait-640.webp 640w, /images/archit-portrait.webp 1200w" sizes="192px" />
+                    <Image
                     src="/images/archit-portrait.webp"
                     alt="Archit, founder of TaraForge3D"
                     width={1200}
                     height={1140}
                     sizes="192px"
+                    loading="eager"
+                    fetchPriority="high"
                     className="founder-portrait-image block h-auto w-full object-contain"
                   />
+                  </picture>
                 </div>
 
                 <div className="flex-1">
