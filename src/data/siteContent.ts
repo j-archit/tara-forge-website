@@ -5,7 +5,7 @@ export interface ContactDetails {
 
 export const CONTACT = {
   email: "taraforge3d@gmail.com",
-  whatsappNumber: "917042337788",
+  whatsappNumber: "917975073865",
 } satisfies ContactDetails;
 
 export const PAYMENT_TERMS =

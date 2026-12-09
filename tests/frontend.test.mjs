@@ -74,7 +74,8 @@ test("business identity is unique and JSON-LD cannot escape its script", () => {
   const business = schema["@graph"].filter(node => node["@type"] === "LocalBusiness");
   assert.equal(business.length, 1);
   assert.equal(business[0]["@id"], BUSINESS_ID);
-  assert.equal(business[0].telephone, "+917042337788");
+  assert.equal(business[0].telephone, "+917975073865");
+  assert.equal(business[0].contactPoint.url, "https://wa.me/917975073865");
   assert.equal(schema["@graph"][1].publisher["@id"], BUSINESS_ID);
   const text = { name: '</script><script>alert("x")</script>\u2028\u2029' };
   const serialized = serializeJsonLd(text);

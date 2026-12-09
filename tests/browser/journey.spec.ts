@@ -260,7 +260,7 @@ test("footer FAQs link reaches the home FAQ section from another page", async ({
 test("footer offers the studio WhatsApp contact", async ({ page }) => {
   await page.goto("/shipping-returns/");
   const whatsapp = page.locator("footer").getByRole("link", { name: "WhatsApp" });
-  await expect(whatsapp).toHaveAttribute("href", "https://wa.me/917042337788");
+  await expect(whatsapp).toHaveAttribute("href", "https://wa.me/917975073865");
   await expect(whatsapp).toHaveAttribute("target", "_blank");
   await expect(whatsapp).toHaveAttribute("rel", "noopener noreferrer");
 });
@@ -309,7 +309,7 @@ test("quote contact actions contain the details customers need", async ({ page }
   await expect(whatsapp).toHaveAttribute("target", "_blank");
   const whatsappUrl = new URL((await whatsapp.getAttribute("href"))!);
   expect(whatsappUrl.hostname).toBe("wa.me");
-  expect(whatsappUrl.pathname).toBe("/917042337788");
+  expect(whatsappUrl.pathname).toBe("/917975073865");
   expect(whatsappUrl.searchParams.get("text")).toContain("get a quote");
 });
 

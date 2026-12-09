@@ -27,7 +27,8 @@ test("production metadata and business schema consistently identify the public d
     expect(business).toHaveLength(1);
     expect(business[0]["@id"]).toBe(`${origin}/#business`);
     expect(business[0].email).toBe("taraforge3d@gmail.com");
-    expect(business[0].telephone).toBe("+917042337788");
+    expect(business[0].telephone).toBe("+917975073865");
+    expect(business[0].contactPoint.url).toBe("https://wa.me/917975073865");
     expect(business[0].address.addressLocality).toBe("Bangalore");
     expect(business[0].areaServed).toEqual({ "@type": "Country", name: "India" });
     expect(scripts.join(" ")).not.toContain("https://taraforge.in");
