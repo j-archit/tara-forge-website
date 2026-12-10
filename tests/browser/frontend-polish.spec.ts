@@ -51,7 +51,10 @@ test('mobile menu dismisses on outside click',async({page})=>{
   await page.goto('/gallery/');
   const toggle=page.getByRole('button',{name:'Toggle navigation'});
   await toggle.click();
-  await page.locator('footer').click({position:{x:10,y:10},force:true});
+  await expect(toggle).toHaveAttribute('aria-expanded','true');
+  // Use visible header padding outside both the menu and its toggle.
+  // A forced offscreen footer click can land under the sticky menu in CI.
+  await page.locator('header').first().click({position:{x:4,y:4}});
   await expect(toggle).toHaveAttribute('aria-expanded','false');
 });
 test('testimonials pause offscreen and in a hidden tab, then resume visibly',async({page})=>{
