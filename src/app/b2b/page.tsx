@@ -67,7 +67,7 @@ export default function B2BPage() {
   return (
     <div className="flex min-h-screen flex-col text-slate-50">
       <Navbar />
-      <main id="b2b-page">
+      <main tabIndex={-1} id="b2b-page"><span id="main-content" tabIndex={-1} />
         <section className="relative overflow-hidden pb-16 pt-16 lg:pb-24 lg:pt-24" aria-labelledby="b2b-heading">
           <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-purple-500/10 blur-[100px]" />
           <div className="section-max-width relative grid items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:px-4">

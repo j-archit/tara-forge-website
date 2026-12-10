@@ -9,12 +9,12 @@ import { createHash } from "node:crypto";
 // The two gallery fingerprints include the intentional project-modal preview.
 // Includes business links, responsive images and proposed loading/no-file copy updates.
 const approved = {
-  "src/app/services/ServicesClient.tsx": "6a4badbf2f300a5ce6628c92fb014edabf4d3dfd7d2144a63ef2e58e2f1bbf81",
-  "src/app/gallery/GalleryClient.tsx": "325efa15999f306ac5b3907e1c3506cb8c4ad308e7fb7fce9a168ffefc205439",
-  "src/app/gallery/GalleryCard.tsx": "af34d0875529391889a6508ce979021541713ec019e9fde99ecde1e1c36be8b9",
-  "src/app/team/TeamClient.tsx": "3f4a06a23f62a1ffaa029eac8cb6a7b52c651f47b251a133d4b46a7136d99a59",
-  "src/app/shipping-returns/page.tsx": "1eac0c590e4681db34837b364ee653d67d6dee1ad024a764414123de3af7c065",
-  "src/app/quote/page.tsx": "e85912950bb34b0323f83dfb2ed334b6ffa94262249e91e9528f889fee40dd45",
+  "src/app/services/ServicesClient.tsx": "8743d39922d093b7125290438a01d3cfabcc85b66c3cd856d1a42451c8278394",
+  "src/app/gallery/GalleryClient.tsx": "320594f4c0e7bf55b7043030f6ab90d743e43c1005213caf3334a39db4362710",
+  "src/app/gallery/GalleryCard.tsx": "5da6bd66c0f9cdc19fb26aba0b90a552801e2eee49f996d8ef78e7bf5ae7fc31",
+  "src/app/team/TeamClient.tsx": "15b02dfba1c11732b3fea7d49a13469fc21b4145f62d509a5a6abe952cd9f9e2",
+  "src/app/shipping-returns/page.tsx": "9dca44c542631d1e0a6b4ea23884931a45202eb4c61ea723cd097d8447c4a875",
+  "src/app/quote/page.tsx": "8d2e5045cd7e71cfb12c7ae4d805062d04fabecc868ab82c018c4a1cb71d7e43",
   "src/app/HeroTransformation.tsx": "c63a0b6f6b125e348f8d915807d78eb6cd41a3819fd79999aaac3b6505ddca5d",
   "src/lib/animations.ts": "2600a9aa71cce5ef8c996e6b2cb81c2af81ca26355a8c4460eb77989d2f7086c",
   "src/components/ManualIntake.tsx": "301d9077fce30f771415f595702e9ae0962520d3b96cd36018fa808263fc92f6",

@@ -20,7 +20,7 @@ export default function BusinessOrderTermsPage() {
   return (
     <div className="flex min-h-screen flex-col text-slate-50">
       <Navbar />
-      <main id="b2b-terms-page" className="px-6 pb-20 pt-12 sm:pt-16 lg:px-4 lg:pb-24 lg:pt-20">
+      <main tabIndex={-1} id="b2b-terms-page" className="px-6 pb-20 pt-12 sm:pt-16 lg:px-4 lg:pb-24 lg:pt-20"><span id="main-content" tabIndex={-1} />
         <div className="mx-auto max-w-4xl">
           <Link href="/b2b/" className={linkClass}>
             <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />Back to business enquiries

@@ -14,7 +14,7 @@ export function TeamClient() {
       <Navbar />
 
       {/* Hero Header */}
-      <section className="relative overflow-hidden pt-24 pb-12 sm:pt-32 sm:pb-20">
+      <section id="main-content" tabIndex={-1} className="relative overflow-hidden pt-24 pb-12 sm:pt-32 sm:pb-20">
         <div className="section-max-width px-6 lg:px-4">
           <motion.div {...fadeIn(0.05)} initial={false} className="text-center sm:text-left">
             <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-8 group justify-center sm:justify-start">

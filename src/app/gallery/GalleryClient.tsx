@@ -23,7 +23,7 @@ export default function GalleryClient() {
       <Navbar />
       
       {/* Header */}
-      <section className="relative overflow-hidden pt-16 pb-4 sm:pt-20 sm:pb-6 lg:pt-24 lg:pb-8">
+      <section id="main-content" tabIndex={-1} className="relative overflow-hidden pt-16 pb-4 sm:pt-20 sm:pb-6 lg:pt-24 lg:pb-8">
         <div className="section-max-width px-6 lg:px-4">
           <motion.div {...fadeIn(0.05)} initial={false}>
             <h1 className="text-4xl font-semibold tracking-tight text-slate-50 sm:text-5xl lg:text-6xl text-center sm:text-left mt-8">

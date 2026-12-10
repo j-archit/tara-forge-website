@@ -72,3 +72,12 @@ Experimental backend and admin work remains on `feat/full-stack-rewrite`; it is 
 Keep the public site and intake system independently deployable. Before activating the form, agree on an API contract for customer details, project requirements, file uploads, consent, quote status, and errors. The backend should issue a safe upload method for large files, validate submissions, store files in object storage, and expose authenticated admin endpoints. The public site should call that API through a configured HTTPS origin. A later AWS deployment could serve the public site from S3 and CloudFront and run the API and admin app separately with PostgreSQL and object storage.
 
 See [the browser test plan](docs/browser-testing-plan.md) for the next quality phase and [the policy draft](docs/customer-policy-draft.md) for remaining cancellation, revision, and warranty decisions.
+
+### Preview the published static export
+
+After `npm run build`, run `npm run preview` (or `npm start`) and open
+`http://127.0.0.1:3000`. Use `npm run preview -- --port 8765` for another port.
+This serves `out/` locally, including directory routes, without a backend.
+Rebuild after editing to refresh this preview. `npm run dev` remains the live-editing preview.
+Gallery card sizes and modal thumbnails are generated automatically during builds;
+the original managed images remain available in the project viewer.

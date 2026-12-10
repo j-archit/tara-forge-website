@@ -16,7 +16,7 @@ export default function ShippingReturnsPage() {
     <main className="relative flex min-h-screen flex-col text-slate-50">
       <Navbar />
 
-      <section className="relative overflow-hidden px-6 pb-20 pt-20 lg:px-4 lg:pb-28 lg:pt-28">
+      <section id="main-content" tabIndex={-1} className="relative overflow-hidden px-6 pb-20 pt-20 lg:px-4 lg:pb-28 lg:pt-28">
         <div className="section-max-width relative max-w-5xl">
           <p className="text-xs font-bold uppercase tracking-[0.35em] text-brand-gold">Order policies</p>
           <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">

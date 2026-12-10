@@ -33,6 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(businessSchema()) }} />
       </head>
       <body className="relative isolate antialiased bg-background text-foreground">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-gold focus:p-3 focus:text-slate-950">Skip to content</a>
         <CelestialBackground />
         {children}
         <Analytics />

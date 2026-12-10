@@ -1,6 +1,6 @@
 // Generate static responsive variants without modifying the source artwork.
 import sharp from "sharp";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
@@ -12,7 +12,16 @@ const images = [
   ["b2b/bcc-bag-tag-cutout.webp", "bcc-bag-tag", [256, 384]],
   ["archit-portrait.webp", "archit-portrait", [400, 640]],
 ];
-const galleryPreviews = JSON.parse(await readFile(new URL("src/data/gallery-performance-images.json", root), "utf8"));
+const previous = JSON.parse(await readFile(new URL("src/data/gallery-performance-images.json", root), "utf8"));
+const gallery = JSON.parse(await readFile(new URL("content/gallery.json", root), "utf8"));
+const sources = [...new Set(gallery.items.filter(item => item.published).flatMap(item => (item.presentation?.photos || (item.image ? [item.image] : [])).map(photo => photo.src)))];
+const galleryPreviews = [];
+for (const source of sources) {
+  if (!/^\/images\/content\/[a-f0-9]{64}\.webp$/.test(source)) throw new Error("Expected managed gallery asset");
+  const { width } = await sharp(fileURLToPath(new URL("public" + source, root))).metadata();
+  galleryPreviews.push({ source, name: previous.find(item => item.source === source)?.name || "gallery-" + source.split("/").at(-1).slice(0, -5), widths: [128, 480, 800].filter(size => size < width), originalWidth: width });
+}
+await writeFile(new URL("src/data/gallery-performance-images.json", root), JSON.stringify(galleryPreviews, null, 2) + "\n");
 for (const preview of galleryPreviews) images.push([preview.source.replace("/images/", ""), preview.name, preview.widths]);
 for (const [source, name, widths] of images) {
   for (const width of widths) {

@@ -11,6 +11,16 @@ import { brandScripts } from "@/lib/brandScripts";
 export function Navbar() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+  const toggleRef = React.useRef<HTMLButtonElement>(null);
+  const mobileRef = React.useRef<HTMLElement>(null);
+  React.useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setIsMobileMenuOpen(false); toggleRef.current?.focus(); } };
+    const outside = (event: PointerEvent) => { if (!mobileRef.current?.contains(event.target as Node) && !toggleRef.current?.contains(event.target as Node)) setIsMobileMenuOpen(false); };
+    document.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", outside);
+    return () => { document.removeEventListener("keydown", close); document.removeEventListener("pointerdown", outside); };
+  }, [isMobileMenuOpen]);
   
   const scripts = React.useMemo(() => [
     { text: "Tara", lang: "en", label: "Latin" },
@@ -118,6 +128,7 @@ export function Navbar() {
             trackMobileMenu(isMobileMenuOpen ? 'close' : 'open');
             setIsMobileMenuOpen(!isMobileMenuOpen);
           }}
+          ref={toggleRef}
           aria-label="Toggle navigation"
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-navigation"
@@ -128,6 +139,7 @@ export function Navbar() {
 
       {/* Mobile Nav Overlay */}
       <nav
+        ref={mobileRef}
         id="mobile-navigation"
         aria-hidden={!isMobileMenuOpen}
         className={`absolute left-0 right-0 top-full border-b border-slate-800 bg-slate-950/95 p-6 backdrop-blur-xl transition-[opacity,transform,visibility] duration-200 lg:hidden ${isMobileMenuOpen ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-2 opacity-0"}`}

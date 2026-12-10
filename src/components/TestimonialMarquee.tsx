@@ -10,9 +10,22 @@ export function TestimonialMarquee() {
   const [isHovered, setIsHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const reduceMotion = useReducedMotion();
+  const [focused, setFocused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
   const [layout, setLayout] = useState({ cardWidth: 380, gap: 24, offset: 404 });
   const controls = useAnimationControls();
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(node);
+    const update = () => setPageVisible(!document.hidden);
+    update(); document.addEventListener("visibilitychange", update);
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", update); };
+  }, []);
 
   // Triple testimonials for seamless looping
   const displayTestimonials = [...testimonials, ...testimonials, ...testimonials];
@@ -64,10 +77,10 @@ export function TestimonialMarquee() {
   }, [index, goToIndex, isDragging]);
 
   useEffect(() => {
-    if (isPausedByUser || isHovered || isDragging || reduceMotion) return;
+    if (isPausedByUser || isHovered || isDragging || reduceMotion || focused || !inView || !pageVisible) return;
     const timer = setInterval(() => advance(), 4000);
     return () => clearInterval(timer);
-  }, [isPausedByUser, isHovered, isDragging, reduceMotion, advance]);
+  }, [isPausedByUser, isHovered, isDragging, reduceMotion, advance, focused, inView, pageVisible]);
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     setIsDragging(false);
@@ -90,6 +103,8 @@ export function TestimonialMarquee() {
   return (
     <div 
       ref={containerRef}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
       className="relative w-full bg-slate-950/20 py-16 lg:py-24 border-y border-slate-800/40 overflow-hidden"
     >
       {/* Edge Fades */}
@@ -148,9 +163,10 @@ export function TestimonialMarquee() {
           <button
             key={i}
             onClick={() => goToIndex(i)}
-            className={`h-1.5 rounded-full transition-all duration-500 hover:bg-brand-gold/40 ${
+            className={`min-h-6 min-w-6 rounded-full transition-all duration-500 hover:bg-brand-gold/40 ${
               i === index ? 'bg-brand-gold w-8' : 'bg-slate-800 w-2'
             }`}
+            aria-pressed={i === index}
             aria-label={`Go to testimonial ${i + 1}`}
           />
         ))}

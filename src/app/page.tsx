@@ -12,7 +12,7 @@ export default function HomePage() {
       <Navbar />
 
       {/* Hero Section - Optimized for LCP */}
-      <section className="relative flex min-h-[calc(100dvh-4rem)] flex-col justify-center overflow-hidden py-20 lg:min-h-[calc(100dvh-5rem)]">
+      <section id="main-content" tabIndex={-1} className="relative flex min-h-[calc(100dvh-4rem)] flex-col justify-center overflow-hidden py-20 lg:min-h-[calc(100dvh-5rem)]">
         <div className="section-max-width relative px-4 sm:px-6 lg:px-4">
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.9fr)] lg:gap-x-6 lg:gap-y-0">
           <HeroClient>

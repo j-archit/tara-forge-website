@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight, ImageOff, X } from "lucide-react";
 import type { GalleryItem } from "@/data/gallery";
+import galleryPreviews from "@/data/gallery-performance-images.json";
 import { galleryPhotosFor } from "@/lib/galleryPhotos";
 
 interface GalleryProjectModalProps {
@@ -142,7 +143,7 @@ export function GalleryProjectModal({ item, initialPhotoIndex, returnFocusTo, on
                   <div className="flex gap-2 overflow-x-auto p-1" aria-label="Project photo thumbnails">
                     {photos.map((photo, index) => (
                       <button key={`${photo.src}-${index}`} type="button" aria-label={`View project photo ${index + 1}`} aria-pressed={index === active} onClick={() => setActive(index)} className={`relative size-14 shrink-0 overflow-hidden rounded-lg border bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold ${index === active ? "border-brand-gold ring-1 ring-brand-gold" : "border-slate-700 hover:border-slate-400"}`}>
-                        <Image src={photo.src} alt="" fill sizes="56px" className="object-contain p-1" draggable={false} />
+                        <Image src={(() => { const preview = galleryPreviews.find(item => item.source === photo.src); return preview?.widths.includes(128) ? `/images/performance/${preview.name}-128.webp` : photo.src; })()} alt="" fill sizes="56px" className="object-contain p-1" draggable={false} />
                       </button>
                     ))}
                   </div>

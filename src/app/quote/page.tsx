@@ -20,7 +20,7 @@ export default function QuotePage() {
     <main className="relative flex min-h-screen flex-col selection:bg-brand-gold/20">
       <Navbar />
 
-      <section className="relative flex flex-col items-center justify-center overflow-hidden py-24 lg:py-32">
+      <section id="main-content" tabIndex={-1} className="relative flex flex-col items-center justify-center overflow-hidden py-24 lg:py-32">
         <div className="section-max-width relative px-6 lg:px-4">
           <aside aria-label="Business enquiries" className="mb-10 rounded-2xl border border-brand-gold/25 bg-brand-gold/5 p-5 sm:p-6">
             <Link href="/b2b" data-track="quote_business_cta" className="inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-brand-gold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
