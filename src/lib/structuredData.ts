@@ -1,4 +1,4 @@
-import { CONTACT } from "../data/siteContent.ts";
+import { CONTACT, BUSINESS_PROFILE_URL } from "../data/siteContent.ts";
 import { canonicalUrl, SITE_NAME, SITE_URL } from "./siteMetadata.ts";
 
 export const BUSINESS_ID = `${SITE_URL}/#business`;
@@ -14,7 +14,8 @@ export function businessSchema() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LocalBusiness", "@id": BUSINESS_ID, name: SITE_NAME, url: canonicalUrl(),
+        "@type": "LocalBusiness", "@id": BUSINESS_ID, name: SITE_NAME, alternateName: "Tara Forge 3D", url: canonicalUrl(),
+        sameAs: [BUSINESS_PROFILE_URL],
         logo: `${SITE_URL}/brand/app-icons/apple-touch-icon.png`,
         image: `${SITE_URL}/images/jet-engine.webp`,
         description: "A Bangalore-based 3D printing studio making prototypes, functional parts, figurines and small batches in PLA and PETG, with shipping across India.",

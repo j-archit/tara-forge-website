@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { trackFAQInteraction } from "@/lib/analytics";
+import { serializeJsonLd } from "@/lib/structuredData";
 import { faqs } from "@/data/faqs";
 
 export function FAQSection() {
@@ -29,7 +30,7 @@ export function FAQSection() {
       <div className="section-max-width">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       
       <div className="grid gap-12 lg:grid-cols-2">
@@ -65,6 +66,7 @@ export function FAQSection() {
                   role="region"
                   aria-labelledby={`faq-question-${idx}`}
                   aria-hidden={!isOpen}
+                  inert={!isOpen}
                   initial={false}
                   animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
@@ -72,6 +74,7 @@ export function FAQSection() {
                 >
                   <div className="px-6 pb-6 text-sm leading-relaxed text-slate-400 font-light border-t border-brand-gold/10 pt-4">
                     {faq.answer}
+                    {faq.link && <> <Link href={faq.link.href} className="text-brand-gold underline underline-offset-4 hover:text-brand-gold-bright">{faq.link.label}</Link>.</>}
                   </div>
                 </motion.div>
               </div>

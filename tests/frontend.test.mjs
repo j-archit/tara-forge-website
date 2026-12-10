@@ -75,6 +75,11 @@ test("business identity is unique and JSON-LD cannot escape its script", () => {
   assert.equal(business.length, 1);
   assert.equal(business[0]["@id"], BUSINESS_ID);
   assert.equal(business[0].telephone, "+917975073865");
+  assert.equal(business[0].alternateName, "Tara Forge 3D");
+  assert.equal(business[0].areaServed.name, "India");
+  assert.match(business[0].sameAs[0], /^https:\/\/www\.google\.com\/maps\/place\//);
+  assert.equal(business[0].address.streetAddress, undefined);
+  assert.equal(business[0].openingHoursSpecification, undefined);
   assert.equal(business[0].contactPoint.url, "https://wa.me/917975073865");
   assert.equal(schema["@graph"][1].publisher["@id"], BUSINESS_ID);
   const text = { name: '</script><script>alert("x")</script>\u2028\u2029' };

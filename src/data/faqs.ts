@@ -1,14 +1,15 @@
-import { CONTACT, PAYMENT_TERMS, PRODUCTION_TIMING, QUOTE_RESPONSE_TIME } from "./siteContent";
+import { PAYMENT_TERMS, PRODUCTION_TIMING } from "./siteContent";
 
 export interface FAQItem {
   readonly question: string;
   readonly answer: string;
+  readonly link?: { readonly href: string; readonly label: string };
 }
 
 export const faqs: readonly FAQItem[] = [
   {
-    question: "Where is TaraForge3D located?",
-    answer: "We are a 3D printing studio based in Bangalore, serving creators, engineers, and makers across India.",
+    question: "Where is TaraForge3D based, and where do you deliver?",
+    answer: "We’re based in Bangalore and ship custom 3D prints across India. Share your delivery PIN code when requesting a quote so we can confirm shipping options and costs.",
   },
   {
     question: "What materials do you print with?",
@@ -20,7 +21,16 @@ export const faqs: readonly FAQItem[] = [
   },
   {
     question: "How do I get a quote for my 3D printing project?",
-    answer: `Email your 3D design file and project details to ${CONTACT.email}. We review printability, material, quantity, and complexity. ${QUOTE_RESPONSE_TIME}`,
+    answer: "Email or WhatsApp your design file or project brief, along with the quantity, approximate dimensions, intended use, and delivery PIN code. We respond within 24 hours. If you don’t have a finished design file, share your idea or references so we can discuss what’s needed. Any design work and its cost are agreed separately.",
+  },
+  {
+    question: "Which design file formats can I send?",
+    answer: "You can send STL, STEP/STP, or 3MF files for review. If you have a different format, let us know before sending it so we can confirm whether we can work with it.",
+  },
+  {
+    question: "Do you ship across India?",
+    answer: "Yes. Shipping is charged separately at the actual carrier cost. Share your delivery PIN code and any required delivery date when requesting a quote. Production and transit time are separate; timing is confirmed for your project.",
+    link: { href: "/shipping-returns/", label: "Shipping and returns policy" },
   },
   {
     question: "How long does production take?",

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { Mail, MessageSquare, MoveUpRight } from "lucide-react";
 import { trackNavigation, trackSocialClick } from "@/lib/analytics";
-import { CONTACT } from "@/data/siteContent";
+import { CONTACT, NATIONWIDE_SERVICE_NOTICE } from "@/data/siteContent";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -21,7 +21,7 @@ export function Footer() {
     ],
     connect: [
       { label: "Email", href: `mailto:${CONTACT.email}`, icon: <Mail className="w-3.5 h-3.5" /> },
-      { label: "WhatsApp", href: `https://wa.me/${CONTACT.whatsappNumber}`, icon: <MessageSquare className="w-3.5 h-3.5" /> },
+      { label: "WhatsApp", text: `WhatsApp: ${CONTACT.whatsappNumber.replace(/^91(\d{5})(\d{5})$/, "+91 $1 $2")}`, href: `https://wa.me/${CONTACT.whatsappNumber}`, icon: <MessageSquare className="w-3.5 h-3.5" /> },
     ]
   };
 
@@ -53,6 +53,7 @@ export function Footer() {
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-slate-400 font-light">
               A 3D printing studio for everyone... from custom keepsakes to complex prototypes. Adding a personal touch to your high-detail prints, and giving shape to your ideas
             </p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-300">{NATIONWIDE_SERVICE_NOTICE}</p>
           </div>
 
           {/* Links Columns */}
@@ -93,7 +94,7 @@ export function Footer() {
                     <span className="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
                       {link.icon}
                     </span>
-                    <span>{link.label}</span>
+                    <span>{"text" in link ? link.text : link.label}</span>
                   </a>
                 </li>
               ))}

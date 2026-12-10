@@ -11,8 +11,8 @@ const baseline = {
   "src/app/HomeClient.tsx": "ba523805df9d3cf79b7d44e21e5fc611d42dcdb1aa157c6413a94b1a23b74427",
   "src/app/shop/ShopClient.tsx": "b1a8294e8b994642521421b62dfa31977af1316a16bb764c366ff9baaf5f0fe8",
   "src/components/CelestialBackground.tsx": "7012b6fc0bc384117136dbec420c46e2c17b0ddf9012f25c2fcaecc944bdade2",
-  "src/components/FAQSection.tsx": "76d8a01cf250215c99993811efd47190884fee5a7620633e1430cf092155ccf0",
-  "src/components/Footer.tsx": "7d8b1ac7c9617f6d5a1f27fef2b828969756e328d276e2c7bb1c1eba21be060e",
+  "src/components/FAQSection.tsx": "f9860c192c62f80a394e1c994b88a4d83704a93b93d5d9dc25df304d07bebbf8",
+  "src/components/Footer.tsx": "21e431100d8da50a7d534fa3e1d751990f21cf044088e1aa34162c6f217c464f",
   "src/app/globals.css": "2a1226f4b1913ff2fac0aa38376b486130b760479294fc1c54558e10e429f3cb",
 };
 const fingerprint = value => createHash("sha256").update(value).digest("hex");

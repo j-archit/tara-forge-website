@@ -8,6 +8,10 @@ export const CONTACT = {
   whatsappNumber: "917975073865",
 } satisfies ContactDetails;
 
+// Verified against the public Google listing on 10 December 2026.
+export const BUSINESS_PROFILE_URL = "https://www.google.com/maps/place/Tara+Forge+3D+%7C+3D+Printing+Service+Bengaluru/data=!4m2!3m1!1s0x3bae1147174b6d37:0xe3ac9a2b17788f64";
+export const NATIONWIDE_SERVICE_NOTICE = "Custom 3D prints shipped across India. Based in Bangalore.";
+
 export const PAYMENT_TERMS =
   "We currently accept UPI only. For printing projects, 50% is due when you confirm the project, and the remaining 50% is due before shipping.";
 
