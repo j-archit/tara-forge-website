@@ -68,3 +68,31 @@ days. Persistent authentication is still pending. A dedicated service account
 with property access can support unattended reviews without publishing the OAuth
 consent app. Keep any downloaded credential JSON outside this website repository.
 Report authentication failures instead of silently using old data.
+
+## Staff testing utility (December 2026)
+
+Open `https://taraforge3d.in/staff/` **directly** before testing the published site.
+Select **Turn staff testing on**, then **Open website**. The switch saves the
+existing `taraforge.analytics.disabled=true` browser setting and reloads the tab.
+The utility is excluded from tag bootstrap and is noindex and absent from the
+public navigation/sitemap. It is a convenience control, not an authenticated admin
+page: it changes only this browser's collection preference.
+
+Reload any other already-open site tabs. Repeat on each browser/profile/device
+used by staff (including Purva's). The setting belongs to the current origin;
+repeat on `www.taraforge3d.in` if that hostname is also used. Private windows, cleared site storage and new
+devices need their own opt-out. To resume collection deliberately, return directly
+to `/staff/`, turn testing off, and reopen the site. Blocked storage fails closed;
+use the local preview if the setting cannot be saved. A tag loaded before visiting
+the utility cannot be retroactively removed from history, which is why the direct
+entry and reload steps matter. No GA filters or Google permissions are changed.
+
+The 9 December checks cannot be reconstructed event-by-event. The owner reports at
+most three WhatsApp checks and no email checks; do not subtract exactly three or
+attribute the seven email events to those tests. This workflow prevents future
+known staff testing; it does not repair historical data.
+
+Measurement version `2026-12-15` distinguishes this collection change once published.
+Contact clicks now bypass the generic text heatmap, and CTA destinations are
+reduced to `contact:email` or `contact:whatsapp`. Phone numbers, email addresses,
+prefilled messages and contact URLs must not appear in any event payload.

@@ -1,6 +1,6 @@
 export const GA_MEASUREMENT_ID = "G-C0HLNVX14Q";
 export const ANALYTICS_OPTOUT_KEY = "taraforge.analytics.disabled";
-export const MEASUREMENT_VERSION = "2026-10-28";
+export const MEASUREMENT_VERSION = "2026-12-15";
 
 export const isProductionAnalyticsHost = (hostname: string) =>
   hostname === "taraforge3d.in" || hostname === "www.taraforge3d.in";
@@ -16,6 +16,7 @@ declare global {
 export const isAnalyticsAllowed = () => {
   if (typeof window === "undefined" || !isProductionAnalyticsHost(window.location.hostname)) return false;
   if (window.location.protocol !== "https:" || window.navigator.webdriver) return false;
+  if (window.location.pathname?.replace(/\/$/, "") === "/staff") return false;
   try {
     return window.localStorage.getItem(ANALYTICS_OPTOUT_KEY) !== "true";
   } catch {
@@ -78,7 +79,10 @@ export const trackContactIntent = (
 
 // 3. CTA Clicks
 export const trackCTA = (ctaName: string, destination: string) => {
-  trackEvent("cta_click", "engagement", ctaName, undefined, { destination });
+  const method = contactMethodFromHref(destination);
+  return trackEvent("cta_click", "engagement", ctaName, undefined, {
+    destination: method ? `contact:${method}` : destination,
+  });
 };
 
 // 4. Navigation Links

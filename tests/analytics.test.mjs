@@ -7,6 +7,7 @@ import {
   isProductionAnalyticsHost,
   safeGtag,
   trackContactIntent,
+  trackCTA,
   trackEvent,
 } from "../src/lib/analytics.ts";
 
@@ -16,10 +17,10 @@ afterEach(() => {
   else delete globalThis.window;
 });
 
-function browser({ hostname = "taraforge3d.in", protocol = "https:", automated = false, optedOut = false } = {}) {
+function browser({ hostname = "taraforge3d.in", protocol = "https:", automated = false, optedOut = false, pathname = "/quote/" } = {}) {
   const commands = [];
   Object.defineProperty(globalThis, "window", { configurable: true, value: {
-    location: { hostname, protocol, pathname: "/quote/" },
+    location: { hostname, protocol, pathname },
     navigator: { webdriver: automated },
     localStorage: { getItem: key => key === ANALYTICS_OPTOUT_KEY && optedOut ? "true" : null },
     gtag: (...args) => commands.push(args),
@@ -85,4 +86,25 @@ test("contact intent is reportable by event name and contains no recipient or me
   }
   assert.equal(commands[1][2].contact_placement, "footer");
   assert.equal(commands[2][2].contact_action, "copy");
+});
+
+
+test("staff utility is excluded without opting real visitors out elsewhere", () => {
+  for (const pathname of ["/staff", "/staff/"]) {
+    const commands = browser({ pathname });
+    assert.equal(isAnalyticsAllowed(), false);
+    assert.equal(trackCTA("staff", "/"), false);
+    assert.deepEqual(commands, []);
+  }
+  browser({ pathname: "/gallery/" });
+  assert.equal(isAnalyticsAllowed(), true);
+});
+
+test("CTA analytics strips contact recipients and prefilled messages", () => {
+  const commands = browser();
+  trackCTA("Email", "mailto:private@example.com?body=private-message");
+  trackCTA("WhatsApp", "https://wa.me/123456789?text=private-message");
+  trackCTA("Gallery", "/gallery/");
+  assert.deepEqual(commands.map(command => command[2].destination), ["contact:email", "contact:whatsapp", "/gallery/"]);
+  assert.doesNotMatch(JSON.stringify(commands), /private|123456789|mailto:|wa\.me/);
 });

@@ -38,6 +38,9 @@ function AnalyticsInner() {
         const placement = link!.closest('footer') ? 'footer'
           : window.location.pathname.replace(/\/$/, '') === '/quote' ? 'quote' : 'page';
         trackContactIntent(method, 'click', placement);
+        // Contact text can contain phone numbers or email addresses.
+        // Intent counts are enough; never duplicate contact content in heatmaps.
+        return;
       }
 
       const tag = elementToTrack.tagName.toLowerCase();
@@ -48,7 +51,7 @@ function AnalyticsInner() {
         return; // Skip mundane clicks on paragraphs/divs unless explicitly tagged
       }
 
-      const text = elementToTrack.textContent?.trim().substring(0, 50) || '';
+      const text = elementToTrack.closest('[data-private]') ? '' : elementToTrack.textContent?.trim().substring(0, 50) || '';
       const id = elementToTrack.id || '';
       const x = Math.round((e.pageX / window.innerWidth) * 100); // % width
       const y = Math.round((e.pageY / document.documentElement.scrollHeight) * 100); // % document height
