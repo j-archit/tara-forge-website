@@ -43,7 +43,7 @@ test("public gallery and shop render managed photos, hide drafts, retain order a
     await page.evaluate(() => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); });
     await expect(featured.getByRole("img", { name: "Managed test print" })).toBeVisible({ timeout: 7000 });
     await expect(page.getByRole("heading", { name: "Mechanical Gear Assembly" })).toHaveCount(0);
-    await expect(page.locator("main h3").first()).toHaveText("Ergonomic Mouse Shell");
+    await expect(page.locator("[data-gallery-entry] h2").first()).toHaveText("Ergonomic Mouse Shell");
     await expect(page.getByRole("heading", { name: "<script>not HTML</script>" })).toBeVisible();
     const longCard = page.locator('[data-gallery-entry="architectural-scaled-model"]');
     expect(await longCard.evaluate(card => card.scrollHeight - card.clientHeight)).toBeLessThanOrEqual(1);

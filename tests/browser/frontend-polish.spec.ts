@@ -18,7 +18,7 @@ test('gallery uses responsive previews and small modal thumbnails', async ({page
   await page.goto('/gallery/');
   const card = page.locator('[data-gallery-entry]').first();
   await expect(card.locator('picture source')).toHaveAttribute('srcset', /480.webp/);
-  await card.getByRole('button',{name:/View photos and details/}).click();
+  await card.getByRole('button',{name:/View project:/}).click();
   const dialog = page.getByRole('dialog');
   const thumbs = dialog.locator('button img');
   for (const img of await thumbs.all()) await expect(img).toHaveAttribute('src', /128.webp/);

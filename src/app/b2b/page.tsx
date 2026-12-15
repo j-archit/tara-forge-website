@@ -9,6 +9,7 @@ import { galleryItems } from "@/data/gallery";
 import type { ContentImage } from "@/data/managedContent";
 import { CONTACT } from "@/data/siteContent";
 import { testimonials } from "@/data/testimonials";
+import galleryPreviews from "@/data/gallery-performance-images.json";
 import { galleryPhotosFor } from "@/lib/galleryPhotos";
 import { createPageMetadata } from "@/lib/siteMetadata";
 
@@ -40,10 +41,15 @@ function GalleryReference({ galleryId, image, priority = false }: { galleryId?: 
     );
   }
 
+  const preview = galleryPreviews.find(item => item.source === photo.src);
+  const mobileWidth = Math.ceil((priority ? 272 : 208) * photo.width / photo.height);
+  const imageSizes = photo.fit === "contain" ? `(max-width: 639px) min(calc(100vw - 98px), ${mobileWidth}px), (min-width: 1024px) 520px, 50vw` : "(max-width: 639px) calc(100vw - 50px), (min-width: 1024px) 520px, 50vw";
   return (
     <picture className="block h-full w-full">
+      {preview && <source type="image/webp" srcSet={[...preview.widths.map(width => `/images/performance/${preview.name}-${width}.webp ${width}w`), `${preview.source} ${preview.originalWidth}w`].join(", ")} sizes={imageSizes} />}
+      {photo.src === "/images/b2b/bcc-bag-tag-photo.webp" && <source type="image/webp" srcSet="/images/performance/bcc-bag-tag-photo-320.webp 320w, /images/performance/bcc-bag-tag-photo-480.webp 480w, /images/b2b/bcc-bag-tag-photo.webp 720w" sizes={imageSizes} />}
       {photo.src === "/images/b2b/bcc-bag-tag-cutout.webp" && (
-        <source type="image/webp" srcSet="/images/performance/bcc-bag-tag-256.webp 256w, /images/performance/bcc-bag-tag-384.webp 384w, /images/b2b/bcc-bag-tag-cutout.webp 688w" sizes="(min-width: 1024px) 240px, (min-width: 640px) 202px, 156px" />
+        <source type="image/webp" srcSet="/images/performance/bcc-bag-tag-256.webp 256w, /images/performance/bcc-bag-tag-320.webp 320w, /images/performance/bcc-bag-tag-384.webp 384w, /images/b2b/bcc-bag-tag-cutout.webp 688w" sizes="(min-width: 1024px) 240px, (min-width: 640px) 202px, 156px" />
       )}
       <Image
       src={photo.src}

@@ -62,7 +62,7 @@ export function ServiceCards() {
                 onClick={() => trackCTA('learn_more_service', item.label)}
                 className="text-[11px] font-bold uppercase tracking-widest text-brand-gold hover:text-brand-gold-bright transition-colors flex items-center gap-1.5 group/link"
               >
-                Learn More
+                Learn More<span className="sr-only"> about {item.label}</span>
                 <ArrowRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5" />
               </Link>
               <span className="text-[10px] font-medium text-slate-500 italic">

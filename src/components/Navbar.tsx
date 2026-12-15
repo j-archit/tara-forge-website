@@ -74,7 +74,6 @@ export function Navbar() {
           <Link
             href="/"
             className="flex min-h-[40px] items-center gap-3 transition-transform hover:scale-105 sm:min-h-[42px]"
-            aria-label="TaraForge3D"
             onClick={() => setIsMobileMenuOpen(false)}
           >
             <Logo size={24} className="h-5 w-auto shrink-0 -translate-y-px drop-shadow-[var(--brand-glow-gold)] sm:h-6" />
@@ -93,6 +92,7 @@ export function Navbar() {
                 3D
               </span>
             </div>
+            <span className="sr-only"> — TaraForge3D home</span>
           </Link>
           <span className="hidden text-[10px] font-medium uppercase tracking-widest text-slate-500 sm:inline ml-2 border-l border-slate-800 pl-4 py-1">
             Your Idea, in 3D

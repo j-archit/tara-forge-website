@@ -59,6 +59,8 @@ export function GalleryCard({ item, index, fillTabletRow = false, paused = false
   // Only known immutable assets have variants. New managed photos keep their
   // original source until variants are added; the full-size dialog is unchanged.
   const preview = galleryPreviews.find(photo => photo.source === current?.src);
+  const mobilePaintWidth = current?.fit === "contain" ? Math.ceil(210 * current.width / current.height * current.zoom) : null;
+  const mobileSizes = mobilePaintWidth ? `min(calc(100vw - 98px), ${mobilePaintWidth}px)` : "calc(100vw - 98px)";
   const width = item.presentation?.widthSpan ?? 1;
   const height = item.presentation?.heightSpan ?? 1;
   const horizontalAtTablet = fillTabletRow && width > 1;
@@ -89,14 +91,14 @@ export function GalleryCard({ item, index, fillTabletRow = false, paused = false
           <button
             ref={imageButtonRef}
             type="button"
-            aria-label={`View photos and details of ${item.title}`}
+            aria-label={`View project: ${item.title} — photos and details`}
             aria-haspopup="dialog"
             onClick={event => onOpen(Math.min(active, photos.length - 1), event.currentTarget)}
             className={`absolute inset-0 cursor-zoom-in rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold ${current.framed ? "overflow-hidden" : "overflow-visible"}`}
           >
             <picture>
               {preview && (
-                <source type="image/webp" srcSet={[...preview.widths.map(width => `/images/performance/${preview.name}-${width}.webp ${width}w`), `${preview.source} ${preview.originalWidth}w`].join(", ")} sizes={width === 1 ? "(max-width: 640px) calc(100vw - 98px), (max-width: 1024px) 40vw, 360px" : "(max-width: 640px) calc(100vw - 98px), 60vw"} />
+                <source type="image/webp" srcSet={[...preview.widths.map(width => `/images/performance/${preview.name}-${width}.webp ${width}w`), `${preview.source} ${preview.originalWidth}w`].join(", ")} sizes={width === 1 ? `(max-width: 639px) ${mobileSizes}, (max-width: 1024px) 40vw, 360px` : `(max-width: 639px) ${mobileSizes}, 60vw`} />
               )}
               <Image
               key={current.src}
@@ -130,9 +132,9 @@ export function GalleryCard({ item, index, fillTabletRow = false, paused = false
       <div className={`relative flex flex-col gap-5 justify-between ${horizontalAtTablet ? "sm:min-w-0 sm:flex-1 sm:py-3" : width > 1 ? "lg:min-w-0 lg:flex-1 lg:py-3" : ""}`}>
         <div>
           <span className="mb-2 block break-words text-[10px] font-bold uppercase tracking-widest text-slate-400">{item.category}</span>
-          <h3 className="break-words text-lg font-semibold text-slate-100 transition-colors group-hover:text-white">
+          <h2 className="break-words text-lg font-semibold text-slate-100 transition-colors group-hover:text-white">
             <button ref={titleButtonRef} type="button" aria-haspopup="dialog" onClick={event => onOpen(Math.min(active, Math.max(0, photos.length - 1)), event.currentTarget)} className="cursor-zoom-in rounded text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">{item.title}</button>
-          </h3>
+          </h2>
           <p className="mt-2 break-words text-xs font-normal leading-relaxed text-slate-200">{item.description}</p>
         </div>
         <div className="flex flex-wrap gap-2">{item.tags.map(tag => <span key={tag} className="max-w-full break-words rounded-full border border-slate-700/50 bg-slate-900/60 px-2 py-0.5 text-[10px] text-slate-300">{tag}</span>)}</div>

@@ -51,7 +51,7 @@ export default function HomePage() {
                 href="/gallery"
                 data-track="hero_secondary_cta"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-gold/60 bg-slate-900/75 px-5 py-2.5 text-sm font-semibold text-slate-50 shadow-[0_6px_24px_rgba(217,174,84,0.14)] transition-all hover:border-brand-gold hover:bg-slate-800/90 hover:shadow-[0_8px_28px_rgba(217,174,84,0.22)] hover:scale-105"
-                aria-label="Explore our custom 3D print gallery and portfolio"
+                aria-label="Explore Custom Print Gallery and portfolio"
               >
                 Explore Custom Print Gallery
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-gold shadow-[0_0_8px_rgba(217,174,84,0.7)]" />

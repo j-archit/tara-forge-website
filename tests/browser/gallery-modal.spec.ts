@@ -11,7 +11,7 @@ test("card navigation stays independent and the modal opens on the selected full
   await card.getByRole("button", { name: "Show photo 3 of Lotus Ring Holder" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   const selectedSource = await card.locator("img").getAttribute("src");
-  await card.getByRole("button", { name: "View photos and details of Lotus Ring Holder" }).click();
+  await card.getByRole("button", { name: "View project: Lotus Ring Holder — photos and details" }).click();
   const dialog = page.getByRole("dialog", { name: "Lotus Ring Holder" });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("heading", { name: "Lotus Ring Holder", exact: true })).toBeVisible();
@@ -70,7 +70,7 @@ test("keyboard focus stays in the modal and Escape restores the trigger and scro
 test("backdrop dismissal ignores drags that begin inside and all close paths support reopening", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/gallery/");
-  const opener = page.locator(carriageSelector).getByRole("button", { name: `View photos and details of ${carriageTitle}` });
+  const opener = page.locator(carriageSelector).getByRole("button", { name: `View project: ${carriageTitle} — photos and details` });
   await opener.click();
   const dialog = page.getByRole("dialog", { name: carriageTitle });
   await expect(dialog).toBeVisible();
@@ -94,7 +94,7 @@ test("backdrop dismissal ignores drags that begin inside and all close paths sup
 
 test("the quote link closes the modal and releases the page scroll lock", async ({ page }) => {
   await page.goto("/gallery/");
-  await page.locator(carriageSelector).getByRole("button", { name: `View photos and details of ${carriageTitle}` }).click();
+  await page.locator(carriageSelector).getByRole("button", { name: `View project: ${carriageTitle} — photos and details` }).click();
   const dialog = page.getByRole("dialog", { name: carriageTitle });
   await dialog.getByRole("link", { name: "Discuss a similar project" }).click();
   await expect(page).toHaveURL(/\/quote\/$/);
@@ -110,7 +110,7 @@ test.describe("touch gallery details", () => {
     test(`modal fits and remains dismissible at ${size.width}×${size.height}`, async ({ page }) => {
       await page.setViewportSize(size);
       await page.goto("/gallery/");
-      await page.locator(carriageSelector).getByRole("button", { name: `View photos and details of ${carriageTitle}` }).tap();
+      await page.locator(carriageSelector).getByRole("button", { name: `View project: ${carriageTitle} — photos and details` }).tap();
       const dialog = page.getByRole("dialog", { name: carriageTitle });
       await expect(dialog).toBeVisible();
       const bounds = (await dialog.boundingBox())!;
@@ -135,7 +135,7 @@ test.describe("touch gallery details", () => {
   test("horizontal touch swipes change photos while vertical gestures do not", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/gallery/");
-    await page.locator(carriageSelector).getByRole("button", { name: `View photos and details of ${carriageTitle}` }).tap();
+    await page.locator(carriageSelector).getByRole("button", { name: `View project: ${carriageTitle} — photos and details` }).tap();
     const dialog = page.getByRole("dialog", { name: carriageTitle });
     const stage = dialog.locator("[data-gallery-modal-image]");
     await expect(dialog.getByRole("status")).toHaveText("Photo 1 of 2");
@@ -153,7 +153,7 @@ test.describe("touch gallery details", () => {
   test("real touch input can swipe photos and scroll details independently", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/gallery/");
-    await page.locator(carriageSelector).getByRole("button", { name: `View photos and details of ${carriageTitle}` }).tap();
+    await page.locator(carriageSelector).getByRole("button", { name: `View project: ${carriageTitle} — photos and details` }).tap();
     const dialog = page.getByRole("dialog", { name: carriageTitle });
     const stage = dialog.locator("[data-gallery-modal-image]");
     const box = (await stage.boundingBox())!;

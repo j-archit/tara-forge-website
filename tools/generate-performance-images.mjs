@@ -9,7 +9,8 @@ await mkdir(destination, { recursive: true });
 const images = [
   ["sith-lord-model-generated.png", "hero-model", [400, 640, 941]],
   ["sith-lord-print-hero.png", "hero-print", [375]],
-  ["b2b/bcc-bag-tag-cutout.webp", "bcc-bag-tag", [256, 384]],
+  ["b2b/bcc-bag-tag-cutout.webp", "bcc-bag-tag", [256, 320, 384]],
+  ["b2b/bcc-bag-tag-photo.webp", "bcc-bag-tag-photo", [320, 480]],
   ["archit-portrait.webp", "archit-portrait", [400, 640]],
 ];
 const previous = JSON.parse(await readFile(new URL("src/data/gallery-performance-images.json", root), "utf8"));
@@ -19,7 +20,7 @@ const galleryPreviews = [];
 for (const source of sources) {
   if (!/^\/images\/content\/[a-f0-9]{64}\.webp$/.test(source)) throw new Error("Expected managed gallery asset");
   const { width } = await sharp(fileURLToPath(new URL("public" + source, root))).metadata();
-  galleryPreviews.push({ source, name: previous.find(item => item.source === source)?.name || "gallery-" + source.split("/").at(-1).slice(0, -5), widths: [128, 480, 800].filter(size => size < width), originalWidth: width });
+  galleryPreviews.push({ source, name: previous.find(item => item.source === source)?.name || "gallery-" + source.split("/").at(-1).slice(0, -5), widths: [128, 256, 320, 480, 640, 800].filter(size => size < width), originalWidth: width });
 }
 await writeFile(new URL("src/data/gallery-performance-images.json", root), JSON.stringify(galleryPreviews, null, 2) + "\n");
 for (const preview of galleryPreviews) images.push([preview.source.replace("/images/", ""), preview.name, preview.widths]);

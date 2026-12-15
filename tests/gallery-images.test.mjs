@@ -20,3 +20,19 @@ test('all published gallery photos have usable responsive assets without upscali
     }
   }
 });
+
+test('B2B responsive variants retain source proportions and transparency', async () => {
+  for (const [source, name, widths] of [
+    ['bcc-bag-tag-cutout.webp', 'bcc-bag-tag', [256,320,384]],
+    ['bcc-bag-tag-photo.webp', 'bcc-bag-tag-photo', [320,480]],
+  ]) {
+    const original = await sharp(`public/images/b2b/${source}`).metadata();
+    for (const width of widths) {
+      const variant = await sharp(`public/images/performance/${name}-${width}.webp`).metadata();
+      assert.equal(variant.width, width);
+      assert.ok(width < original.width);
+      assert.ok(Math.abs(variant.height / width - original.height / original.width) < 0.01);
+      if (original.hasAlpha) assert.equal(variant.hasAlpha, true);
+    }
+  }
+});

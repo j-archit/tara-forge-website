@@ -8,10 +8,11 @@ import { createHash } from "node:crypto";
 // Managed documents stay editable; homepage/footer checks are maintained separately.
 // The two gallery fingerprints include the intentional project-modal preview.
 // Includes business links, responsive images and proposed loading/no-file copy updates.
+// GalleryCard includes the December audit fixes proposed for visual review.
 const approved = {
   "src/app/services/ServicesClient.tsx": "8743d39922d093b7125290438a01d3cfabcc85b66c3cd856d1a42451c8278394",
   "src/app/gallery/GalleryClient.tsx": "320594f4c0e7bf55b7043030f6ab90d743e43c1005213caf3334a39db4362710",
-  "src/app/gallery/GalleryCard.tsx": "5da6bd66c0f9cdc19fb26aba0b90a552801e2eee49f996d8ef78e7bf5ae7fc31",
+  "src/app/gallery/GalleryCard.tsx": "2e9101ba330bd3a53e82683a4491778139845d27e75bdf672b59c0fee43f0667",
   "src/app/team/TeamClient.tsx": "15b02dfba1c11732b3fea7d49a13469fc21b4145f62d509a5a6abe952cd9f9e2",
   "src/app/shipping-returns/page.tsx": "9dca44c542631d1e0a6b4ea23884931a45202eb4c61ea723cd097d8447c4a875",
   "src/app/quote/page.tsx": "8d2e5045cd7e71cfb12c7ae4d805062d04fabecc868ab82c018c4a1cb71d7e43",

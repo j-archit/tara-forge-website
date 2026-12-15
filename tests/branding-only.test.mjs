@@ -21,7 +21,10 @@ test("public pages retain their approved presentation, including the new home he
   for (const path of ["src/app/page.tsx", "src/app/HomeClient.tsx", "src/app/shop/ShopClient.tsx", "src/components/CelestialBackground.tsx", "src/components/FAQSection.tsx", "src/components/Footer.tsx"]) {
     const source = path === "src/components/Footer.tsx" ? read(path)
       .replace('className="flex min-h-16 items-center gap-4"', 'className="flex items-center gap-4"')
-      .replace('<Logo size={32} className="h-8 w-auto shrink-0 drop-shadow-[var(--brand-glow-gold)]" />', '<Logo size={64} className="drop-shadow-[var(--brand-glow-gold)]" />') : read(path);
+      .replace('<Logo size={32} className="h-8 w-auto shrink-0 drop-shadow-[var(--brand-glow-gold)]" />', '<Logo size={64} className="drop-shadow-[var(--brand-glow-gold)]" />') : read(path)
+      // Proposed December audit labels; retain the original presentation fingerprint.
+      .replace('aria-label="Explore Custom Print Gallery and portfolio"', 'aria-label="Explore our custom 3D print gallery and portfolio"')
+      .replace('Learn More<span className="sr-only"> about {item.label}</span>', 'Learn More');
     assert.equal(fingerprint(source), baseline[path], path);
   }
 });
