@@ -11,7 +11,7 @@ const images = [
   ["sith-lord-print-hero.png", "hero-print", [375]],
   ["b2b/bcc-bag-tag-cutout.webp", "bcc-bag-tag", [256, 320, 384]],
   ["b2b/bcc-bag-tag-photo.webp", "bcc-bag-tag-photo", [320, 480]],
-  ["archit-portrait.webp", "archit-portrait", [400, 640]],
+  ["archit-portrait.webp", "archit-portrait", [256, 400, 640]],
 ];
 const previous = JSON.parse(await readFile(new URL("src/data/gallery-performance-images.json", root), "utf8"));
 const gallery = JSON.parse(await readFile(new URL("content/gallery.json", root), "utf8"));
@@ -29,7 +29,7 @@ for (const [source, name, widths] of images) {
     const output = new URL(name + "-" + width + ".webp", destination);
     const result = await sharp(fileURLToPath(new URL("public/images/" + source, root)))
       .resize({ width, withoutEnlargement: true })
-      .webp({ quality: 88, alphaQuality: 100, effort: 6 })
+      .webp({ quality: name === "archit-portrait" && width === 256 ? 95 : 88, alphaQuality: 100, effort: 6 })
       .toFile(fileURLToPath(output));
     console.log(name + "-" + width + ".webp: " + result.size + " bytes");
   }

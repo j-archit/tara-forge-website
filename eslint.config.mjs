@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     "workdir/**",
     ".content-manager/**",
     "next-env.d.ts",
+    "test-results/**",
+    "playwright-report/**",
   ]),
 ]);
 

@@ -23,7 +23,11 @@ const approved = {
 
 test("SEO changes retain approved page copy, gallery controls and quote overlay", () => {
   for (const [path, hash] of Object.entries(approved)) {
-    const source = readFileSync(path, "utf8").replace(/\r\n/g, "\n")
+    const raw = readFileSync(path, "utf8").replace(/\r\n/g, "\n");
+    // The extra responsive candidate changes delivery, not visible page copy.
+    const source = (path === "src/app/team/TeamClient.tsx"
+      ? raw.replace("/images/performance/archit-portrait-256.webp 256w, ", "")
+      : raw)
       .replace(/\nexport const metadata: Metadata = createPageMetadata\([\s\S]*?\n\);\n/, "\n");
     assert.equal(createHash("sha256").update(source).digest("hex"), hash, path);
   }

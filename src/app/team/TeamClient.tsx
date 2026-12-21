@@ -53,7 +53,7 @@ export function TeamClient() {
                 {/* Founder portrait */}
                 <div className="founder-portrait relative w-48 shrink-0 self-center">
                   <picture>
-                    <source type="image/webp" srcSet="/images/performance/archit-portrait-400.webp 400w, /images/performance/archit-portrait-640.webp 640w, /images/archit-portrait.webp 1200w" sizes="192px" />
+                    <source type="image/webp" srcSet="/images/performance/archit-portrait-256.webp 256w, /images/performance/archit-portrait-400.webp 400w, /images/performance/archit-portrait-640.webp 640w, /images/archit-portrait.webp 1200w" sizes="192px" />
                     <Image
                     src="/images/archit-portrait.webp"
                     alt="Archit, founder of TaraForge3D"

@@ -96,3 +96,19 @@ Measurement version `2026-12-15` distinguishes this collection change once publi
 Contact clicks now bypass the generic text heatmap, and CTA destinations are
 reduced to `contact:email` or `contact:whatsapp`. Phone numbers, email addresses,
 prefilled messages and contact URLs must not appear in any event payload.
+
+## Local collection regression checks
+
+The browser analytics safeguards tests serve the production build at the production
+origin through a local route handler, substitute the Google tag with a no-transport
+stub, and block Google Analytics collection requests. They exercise a mobile B2B
+initial load, client navigation and browser Back/Forward. Assertions check one
+initial `js`/`config` pair, automatic initial page-view configuration, custom-event
+ordering, and the absence of competing application-owned `page_view` calls.
+
+These checks verify our initialization and exclusion boundaries. They do **not**
+simulate Google's enhanced measurement or establish that GA received a page view.
+A missing page view in aggregate reports alone does not establish an application
+bug; blocked requests, browser lifecycle and GA-owned history processing remain
+outside this stub's observations. Keep automatic enhanced measurement as the owner
+until an independent, reproducible defect warrants a different implementation.

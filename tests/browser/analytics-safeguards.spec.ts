@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { devices, expect, test, type Page } from "@playwright/test";
 
 async function productionPreview(page: Page) {
   // All production-origin pages come from the local build. Google's transport is never loaded.
@@ -80,3 +80,60 @@ test("gallery and home accessible names include their visible labels", async ({ 
   await expect(page.locator('#services').getByRole('link', { name: /^Learn More about / })).toHaveCount(4);
   await expect(page.locator('[data-track="hero_secondary_cta"]')).toHaveAccessibleName(/^Explore Custom Print Gallery/);
 });
+
+// Checks the application boundary only: the stub does not implement Google's
+// enhanced measurement and cannot establish receipt of a GA-owned page_view.
+test.describe('mobile production boundary', () => {
+  const { userAgent, viewport, deviceScaleFactor, isMobile, hasTouch } = devices['Pixel 7'];
+  test.use({ userAgent, viewport, deviceScaleFactor, isMobile, hasTouch });
+  test('mobile B2B initial load and history navigation initialize one config before custom events', async ({ page }) => {
+    await productionPreview(page);
+    await page.goto('https://taraforge3d.in/b2b/');
+    const initialQueue = await page.waitForFunction(() => {
+      const queue = (window as unknown as { dataLayer?: ArrayLike<unknown>[] }).dataLayer;
+      return queue?.some(command => Array.from(command)[0] === 'event') ? queue : null;
+    });
+
+    async function expectAnalyticsAt(path: string) {
+      await expect(page).toHaveURL(`https://taraforge3d.in${path}`);
+      const commands = await page.evaluate(queue => {
+        const current = (window as unknown as { dataLayer?: ArrayLike<unknown>[] }).dataLayer;
+        if (current !== queue) throw new Error('Navigation replaced the initial analytics queue');
+        return queue.map(command => Array.from(command));
+      }, initialQueue);
+      const config = commands.filter(command => command[0] === 'config');
+      expect(config).toHaveLength(1);
+      expect(config[0][2]).toMatchObject({ send_page_view: true });
+      expect(commands.filter(command => command[0] === 'js')).toHaveLength(1);
+      const configIndex = commands.indexOf(config[0]);
+      expect(commands.findIndex(command => command[0] === 'js')).toBeLessThan(configIndex);
+      const events = commands.filter(command => command[0] === 'event');
+      expect(events.length).toBeGreaterThan(0);
+      expect(events.every(event => commands.indexOf(event) > configIndex)).toBe(true);
+      expect(events.some(event => event[1] === 'page_view')).toBe(false);
+    }
+
+    await expectAnalyticsAt('/b2b/');
+    await page.locator('header a[href="/"]').first().click();
+    await expectAnalyticsAt('/');
+    await page.goBack();
+    await expectAnalyticsAt('/b2b/');
+    await page.goForward();
+    await expectAnalyticsAt('/');
+  });
+
+});
+
+for (const [dpr, candidate] of [[1, '256'], [2, '400'], [3, '640']] as const) {
+  test(`team portrait selects a crisp candidate at DPR ${dpr}`, async ({ browser }) => {
+    test.setTimeout(60000);
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: dpr });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:8766/team/');
+    const portrait = page.getByAltText('Archit, founder of TaraForge3D');
+    await expect(portrait).toBeVisible();
+    await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain(`archit-portrait-${candidate}.webp`);
+    expect(await portrait.evaluate((img: HTMLImageElement) => ({ width: img.clientWidth, complete: img.complete, loaded: img.naturalWidth > 0, ratio: img.naturalWidth / img.naturalHeight }))).toMatchObject({ width: 192, complete: true, loaded: true });
+    await context.close();
+  });
+}
