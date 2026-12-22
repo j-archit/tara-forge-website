@@ -31,7 +31,8 @@ loads, and interaction listeners mount after that queue is initialized.
 
 ## Contact intent only
 
-The active customer path is email or WhatsApp. The upload form stays inactive.
+The active customer path is email or WhatsApp. The site has no upload form or form events.
+A future quote service must keep file names, field values and error text out of Analytics.
 Confirmed enquiries are not currently recorded; this is an explicit scope choice.
 
 | Event | Trigger | Interpretation |
@@ -112,12 +113,6 @@ A missing page view in aggregate reports alone does not establish an application
 bug; blocked requests, browser lifecycle and GA-owned history processing remain
 outside this stub's observations. Keep automatic enhanced measurement as the owner
 until an independent, reproducible defect warrants a different implementation.
-
-## Upload form events
-
-The upload form is inactive. If it is activated, `file_upload` carries only the
-file type (`stl`, `step`, `stp`, `3mf`) and size, and `form_error` carries only a
-fixed code. Never send file names, field values or raw error text to Analytics.
 
 ## Section views and engagement time (22 December 2026)
 

@@ -265,17 +265,17 @@ test("footer offers the studio WhatsApp contact", async ({ page }) => {
   await expect(whatsapp).toHaveAttribute("rel", "noopener noreferrer");
 });
 
-test("the quote overlay protects the inactive form", async ({ page }) => {
-  const relayRequests: string[] = [];
+test("the quote card sits over a decorative form that cannot be used", async ({ page }) => {
+  const submissions: string[] = [];
   page.on("request", (request) => {
-    if (new URL(request.url()).pathname === "/api/relay") relayRequests.push(request.url());
+    if (request.method() === "POST") submissions.push(request.url());
   });
   await page.goto("/quote/");
 
   const inactive = page.locator('main [inert][aria-hidden="true"]');
-  await expect(inactive.locator("form")).toHaveCount(1);
-  await expect(inactive.getByRole("button", { name: "Send to the Forge", includeHidden: true })).toHaveCount(1);
-  const canFocus = await inactive.locator("#name").evaluate((input: HTMLElement) => {
+  await expect(inactive.getByText("Send to the Forge")).toHaveCount(1);
+  await expect(inactive.locator('form, button, input[type="file"]')).toHaveCount(0);
+  const canFocus = await inactive.getByPlaceholder("Cyrus Vesper").evaluate((input: HTMLElement) => {
     input.focus();
     return document.activeElement === input;
   });
@@ -291,7 +291,7 @@ test("the quote overlay protects the inactive form", async ({ page }) => {
   expect(Math.min(formBox!.y + formBox!.height, overlayBox!.y + overlayBox!.height) - Math.max(formBox!.y, overlayBox!.y)).toBeGreaterThan(0);
 
   await page.getByRole("button", { name: "Copy email address" }).click();
-  expect(relayRequests).toEqual([]);
+  expect(submissions).toEqual([]);
 });
 
 test("quote contact actions contain the details customers need", async ({ page }) => {

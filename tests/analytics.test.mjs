@@ -1,6 +1,5 @@
 import test, { afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import {
   ANALYTICS_OPTOUT_KEY,
   contactMethodFromHref,
@@ -10,7 +9,6 @@ import {
   trackContactIntent,
   trackCTA,
   trackEvent,
-  trackFileUpload,
 } from "../src/lib/analytics.ts";
 
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
@@ -109,20 +107,4 @@ test("CTA analytics strips contact recipients and prefilled messages", () => {
   trackCTA("Gallery", "/gallery/");
   assert.deepEqual(commands.map(command => command[2].destination), ["contact:email", "contact:whatsapp", "/gallery/"]);
   assert.doesNotMatch(JSON.stringify(commands), /private|123456789|mailto:|wa\.me/);
-});
-
-test("file uploads report only a known type and size, never the customer's file name", () => {
-  const commands = browser();
-  trackFileUpload("Archit private bracket.STL", 2.5);
-  trackFileUpload("secret-client.final.step", 1);
-  trackFileUpload("no-extension-secret", 1);
-  assert.deepEqual(commands.map(([, event, params]) => [event, params.event_label, params.value]), [
-    ["file_upload", "stl", 2.5], ["file_upload", "step", 1], ["file_upload", "other", 1],
-  ]);
-  assert.doesNotMatch(JSON.stringify(commands), /private|secret|bracket|client/i);
-});
-
-test("form errors are fixed codes rather than raw error text", () => {
-  const source = readFileSync("src/components/IntakeForm.tsx", "utf8");
-  assert.doesNotMatch(source, /trackFormStep\([^)]*(?:error\.message|String\(error)/);
 });

@@ -90,52 +90,37 @@ export const trackNavigation = (linkLabel: string, fromPath: string) => {
   trackEvent("nav_click", "navigation", linkLabel, undefined, { from_path: fromPath });
 };
 
-// 5. Form Funnel
-export type FormStep = 'form_start' | 'field_focus' | 'field_filled' | 'form_submit' | 'form_success' | 'form_error';
-// Fixed codes only: raw error text can contain file names, addresses or server details.
-export type FormErrorCode = 'file_read_failed' | 'submission_failed';
-export const trackFormStep = (step: FormStep, params?: { field?: string; error?: FormErrorCode }) => {
-  trackEvent("form_funnel", "conversion", step, undefined, params);
-};
-
-// 6. Shop Product Interest
+// 5. Shop Product Interest
 export const trackProductInterest = (productId: string, productName: string, price: number, action: 'view' | 'inquiry_click') => {
   trackEvent("product_interest", "ecommerce", productName, price, { product_id: productId, action });
 };
 
-// 7. FAQ Interaction
+// 6. FAQ Interaction
 export const trackFAQInteraction = (question: string, action: 'open' | 'close') => {
   trackEvent("faq_interaction", "engagement", question, undefined, { action });
 };
 
-// 8. Section View (Intersection Observer)
+// 7. Section View (Intersection Observer)
 export const trackSectionView = (sectionId: string) => {
   trackEvent("section_view", "engagement", sectionId);
 };
 
-// 9. Social/External Clicks
+// 8. Social/External Clicks
 export const trackSocialClick = (platform: string) => {
   trackEvent("social_click", "engagement", platform);
 };
 
-// 10. File Uploads
-// Customer file names never leave the browser through analytics; only a known file type and the size do.
-export const trackFileUpload = (fileName: string, fileSizeMb: number) => {
-  const type = /\.(stl|step|stp|3mf)$/i.exec(fileName)?.[1].toLowerCase() ?? "other";
-  trackEvent("file_upload", "engagement", type, fileSizeMb);
-};
-
-// 11. Mobile Menu
+// 9. Mobile Menu
 export const trackMobileMenu = (action: 'open' | 'close') => {
   trackEvent("mobile_menu", "navigation", action);
 };
 
-// 12. Scroll Depth
+// 10. Scroll Depth
 export const trackScrollDepth = (percent: number) => {
   trackEvent("scroll_depth", "engagement", `${percent}%`, percent);
 };
 
-// 13. Global Click Heatmap
+// 11. Global Click Heatmap
 export const trackClickHeatmap = (tag: string, text: string, id: string, trackData: string, x: number, y: number, path: string) => {
   trackEvent("click_heatmap", "interaction", trackData || tag, undefined, {
     element_tag: tag,

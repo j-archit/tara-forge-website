@@ -2,7 +2,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { IntakeForm } from "@/components/IntakeForm";
+import { QuoteBackdrop } from "@/components/QuoteBackdrop";
 import { ManualIntake } from "@/components/ManualIntake";
 import { ShieldCheck, Clock, Zap } from "lucide-react";
 import type { Metadata } from "next";
@@ -32,7 +32,7 @@ export default function QuotePage() {
             
             <div className="relative order-1 lg:order-2">
               <div aria-hidden="true" inert className="opacity-50 pointer-events-none filter blur-[1px] grayscale">
-                <IntakeForm />
+                <QuoteBackdrop />
               </div>
               <ManualIntake />
             </div>

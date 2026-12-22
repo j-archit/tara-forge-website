@@ -1,10 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { validateDocument } from "../tools/content-manager/schema.mjs";
 import { canonicalUrl, createPageMetadata, HOME_PAGE_TITLE, HOME_PAGE_DESCRIPTION, SITE_URL } from "../src/lib/siteMetadata.ts";
 import { businessSchema, BUSINESS_ID, galleryImageUrls, gallerySchema, serializeJsonLd, serviceCatalogSchema } from "../src/lib/structuredData.ts";
-import { MAX_DESIGN_FILE_SIZE_BYTES, validateDesignFile } from "../src/lib/intakeFile.ts";
 import { QUOTE_EMAIL, productInquiryHref, quoteMailtoHref } from "../src/lib/contact.ts";
 import { PAYMENT_TERMS } from "../src/data/siteContent.ts";
 import { fadeIn } from "../src/lib/animations.ts";
@@ -116,22 +115,6 @@ test("service schema uses existing labels and descriptions and the single busine
   assert.equal(service.url, `${SITE_URL}/services/`);
 });
 
-test("design files accept supported extensions regardless of case", () => {
-  for (const name of ["model.STL", "model.step", "model.STP", "model.3mf"]) {
-    assert.equal(validateDesignFile({ name, size: 1024 }), null);
-  }
-});
-
-test("design files reject unsupported types", () => {
-  assert.match(validateDesignFile({ name: "model.obj", size: 1024 }), /STL, STEP, STP, or 3MF/);
-});
-
-test("design files reject empty or oversized files", () => {
-  assert.match(validateDesignFile({ name: "model.stl", size: 0 }), /empty/);
-  assert.equal(validateDesignFile({ name: "model.stl", size: MAX_DESIGN_FILE_SIZE_BYTES }), null);
-  assert.match(validateDesignFile({ name: "model.stl", size: MAX_DESIGN_FILE_SIZE_BYTES + 1 }), /25 MB/);
-});
-
 test("quote email asks for details and reminds the sender to attach a file", () => {
   const url = new URL(quoteMailtoHref());
   assert.equal(url.pathname, QUOTE_EMAIL);
@@ -161,4 +144,10 @@ test("versioned website content conforms to the editor schema", () => {
     const document = JSON.parse(readFileSync(new URL(`../content/${collection}.json`, import.meta.url), "utf8"));
     validateDocument(collection, document);
   }
+});
+
+test("the static site ships no server routes or upload form code", () => {
+  assert.equal(existsSync("src/app/api"), false);
+  const backdrop = readFileSync("src/components/QuoteBackdrop.tsx", "utf8");
+  assert.doesNotMatch(backdrop, /use client|<form|onSubmit|onChange|fetch\(|type="file"/);
 });

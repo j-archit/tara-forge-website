@@ -10,7 +10,7 @@ The public TaraForge3D site is a Next.js application exported as static files an
 4. Production begins after the final files and advance arrive. Typical projects are completed within 48 hours from that point, subject to print time and project requirements.
 5. The finished print is inspected. The remaining 50% is due before shipping; dispatch details are then shared with the customer.
 
-The quote page deliberately shows an inactive form behind a contact overlay. The overlay's email and WhatsApp actions are the active intake paths. The form is inert and hidden from assistive technology so it cannot submit on the static site.
+The quote page shows a blurred form behind a contact card. The form is artwork only (`src/components/QuoteBackdrop.tsx`): it collects and sends nothing, and it is inert and hidden from assistive technology. The card's email and WhatsApp actions are the only intake paths.
 
 The [shipping, returns and refunds page](https://taraforge3d.in/shipping-returns/) explains pan-India shipping at actual cost, pre-dispatch images, delivery-damage claims, custom-print returns, and refund processing. The shop and quote pages link to it.
 
@@ -63,13 +63,13 @@ Other content files remain manual edits. Product cards are inquiries, not a chec
 
 `next.config.ts` sets `output: "export"` and `trailingSlash: true`. Pushing `main` runs `.github/workflows/deploy-pages.yml`: it installs dependencies, lints, runs tests, builds `out/`, and deploys that directory to GitHub Pages. `public/CNAME` defines the custom domain.
 
-`src/app/api/relay/route.ts` is legacy server-side code. GitHub Pages does not run it. Its `PI_RELAY_URL` and `PI_AUTH_TOKEN` variables are relevant only to an actual Next.js server deployment, and they are not required for this static deployment. Do not publish those secrets to browser code. The visible quote form remains disabled until a separate backend and upload flow are ready.
+## Architecture boundary
 
-Experimental backend and admin work remains on `feat/full-stack-rewrite`; it is not part of the production site on `main` and should not be treated as a replacement for the retired dashboard yet.
+This repository holds only the public static pages and the localhost-only content editor. It has no server routes, and it should stay that way: work that needs a server does not belong here.
 
-## Future integration
-
-Keep the public site and intake system independently deployable. Before activating the form, agree on an API contract for customer details, project requirements, file uploads, consent, quote status, and errors. The backend should issue a safe upload method for large files, validate submissions, store files in object storage, and expose authenticated admin endpoints. The public site should call that API through a configured HTTPS origin. A later AWS deployment could serve the public site from S3 and CloudFront and run the API and admin app separately with PostgreSQL and object storage.
+- **Uploads, slicing, pricing and quote status** belong to a separate quote service with its own codebase. It is planned, not built. When it exists, the quote page will call it over a configured HTTPS origin.
+- **ERPNext** stays private. The website never calls it, and no ERP address or credential belongs in this repository.
+- The earlier in-app upload relay and form logic were removed in December 2026. The `feat/full-stack-rewrite` branch is an older, superseded design kept for reference; do not merge it.
 
 See [the browser test plan](docs/browser-testing-plan.md) for the next quality phase and [the policy draft](docs/customer-policy-draft.md) for remaining cancellation, revision, and warranty decisions.
 
