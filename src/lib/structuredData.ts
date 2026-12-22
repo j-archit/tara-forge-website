@@ -18,7 +18,7 @@ export function businessSchema() {
         sameAs: [BUSINESS_PROFILE_URL],
         logo: `${SITE_URL}/brand/app-icons/apple-touch-icon.png`,
         image: `${SITE_URL}/images/jet-engine.webp`,
-        description: "A Bangalore-based 3D printing studio making prototypes, functional parts, figurines and small batches in PLA and PETG, with shipping across India.",
+        description: "A Bangalore-based 3D printing studio making prototypes, functional parts, figurines and small batches in PLA, PLA+, PETG and TPU, with shipping across India.",
         email: CONTACT.email,
         telephone: `+${CONTACT.whatsappNumber}`,
         contactPoint: { "@type": "ContactPoint", contactType: "Quotes and order enquiries", email: CONTACT.email, url: `https://wa.me/${CONTACT.whatsappNumber}`, areaServed: "IN" },

@@ -13,7 +13,7 @@ export const faqs: readonly FAQItem[] = [
   },
   {
     question: "What materials do you print with?",
-    answer: "We focus on PLA for detailed prints and PETG for functional parts that need better heat resistance and durability.",
+    answer: "We print with PLA, PLA+, PETG and TPU. We use PLA and PLA+ for detailed prints, and PETG for functional parts that need better heat resistance and durability. TPU is an option for flexible parts. We confirm each TPU job during quoting, based on your design and how the part will be used.",
   },
   {
     question: "Do you offer small-batch manufacturing?",

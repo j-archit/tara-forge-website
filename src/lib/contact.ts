@@ -7,7 +7,7 @@ export const QUOTE_EMAIL_BODY = [
   "",
   "I'd like a quote for a 3D printing project.",
   "",
-  "Material: ",
+  "Material: (PLA, PLA+, PETG, TPU or not sure)",
   "Quantity: ",
   "Approximate dimensions: ",
   "Intended use: ",

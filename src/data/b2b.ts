@@ -70,7 +70,7 @@ export const b2bContent: B2BContent = {
       {
         id: "offering-3",
         title: "Prototypes & custom parts",
-        body: "Fit-check models, enclosures, brackets and other custom components. We review the intended use and discuss PLA or PETG options before printing.",
+        body: "Fit-check models, enclosures, brackets and other custom components. We review the intended use and discuss PLA, PLA+, PETG or TPU options before printing. TPU is for flexible parts and is confirmed per job.",
       },
     ],
   },

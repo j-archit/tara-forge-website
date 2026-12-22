@@ -6,7 +6,7 @@ import { detailedServices } from "@/data/services";
 
 export const metadata: Metadata = createPageMetadata(
   "3D Printing Services Bangalore & Across India",
-  "Custom 3D prints from Bangalore for prototypes, functional parts, figurines and small batches in PLA and PETG. Request a quote with shipping across India.",
+  "Custom 3D prints from Bangalore for prototypes, functional parts, figurines and small batches in PLA, PLA+, PETG and TPU. Request a quote with shipping across India.",
   "/services"
 );
 

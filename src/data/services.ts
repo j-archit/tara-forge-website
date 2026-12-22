@@ -71,6 +71,7 @@ export const detailedServices: readonly DetailedService[] = [
     description: "Functional prints planned around material, orientation, and intended use.",
     features: [
       "Performance materials: PETG, PLA+",
+      "Flexible TPU parts, confirmed per job",
       "Print orientation considered for strength",
       "Infill and shell settings matched to the project",
       "Material options discussed during quoting",
