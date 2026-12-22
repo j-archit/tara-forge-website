@@ -18,7 +18,7 @@ const approved = {
   "src/app/services/ServicesClient.tsx": "61e2ea12d731c92b39ae99339fa545b653f2e8a7b0f69ee9f65f92c33e5750e7",
   "src/app/gallery/GalleryClient.tsx": "d86dd552f5f9172bd788443feb25e2d666b241e3e7381b27a9bb467dd77c6be6",
   "src/app/gallery/GalleryCard.tsx": "2e9101ba330bd3a53e82683a4491778139845d27e75bdf672b59c0fee43f0667",
-  "src/app/team/TeamClient.tsx": "4a089c0fba79a82867fd5f9ea292678c682a224ed369e7664001ad15ba9ce799",
+  "src/app/team/TeamClient.tsx": "df83c0bc5e7a5b960383ef66078bf57ac2f577611817fc9394f521e96f3eee83",
   "src/app/shipping-returns/page.tsx": "9dca44c542631d1e0a6b4ea23884931a45202eb4c61ea723cd097d8447c4a875",
   "src/app/quote/page.tsx": "aa2dbe014486b2d5937993530db8762323dce16ae1ec1b476700d17c40928f38",
   "src/app/HeroTransformation.tsx": "c63a0b6f6b125e348f8d915807d78eb6cd41a3819fd79999aaac3b6505ddca5d",

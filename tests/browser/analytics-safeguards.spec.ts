@@ -134,7 +134,7 @@ for (const [dpr, candidate] of [[1, '256'], [2, '400'], [3, '640']] as const) {
     await page.goto('http://127.0.0.1:8766/team/');
     const portrait = page.getByAltText('Archit, founder of TaraForge3D');
     await expect(portrait).toBeVisible();
-    await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain(`archit-portrait-${candidate}.webp`);
+    await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain(`archit-portrait-${candidate}.avif`);
     expect(await portrait.evaluate((img: HTMLImageElement) => ({ width: img.clientWidth, complete: img.complete, loaded: img.naturalWidth > 0, ratio: img.naturalWidth / img.naturalHeight }))).toMatchObject({ width: 192, complete: true, loaded: true });
     await context.close();
   });

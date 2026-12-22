@@ -34,3 +34,11 @@ for (const [source, name, widths] of images) {
     console.log(name + "-" + width + ".webp: " + result.size + " bytes");
   }
 }
+// The Team portrait is that page's largest image; AVIF keeps it small on phones.
+for (const width of [256, 400, 640]) {
+  const result = await sharp(fileURLToPath(new URL("public/images/archit-portrait.webp", root)))
+    .resize({ width, withoutEnlargement: true })
+    .avif({ quality: 55, effort: 9 })
+    .toFile(fileURLToPath(new URL("archit-portrait-" + width + ".avif", destination)));
+  console.log("archit-portrait-" + width + ".avif: " + result.size + " bytes");
+}
