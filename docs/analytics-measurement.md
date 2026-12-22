@@ -113,6 +113,12 @@ bug; blocked requests, browser lifecycle and GA-owned history processing remain
 outside this stub's observations. Keep automatic enhanced measurement as the owner
 until an independent, reproducible defect warrants a different implementation.
 
+## Upload form events
+
+The upload form is inactive. If it is activated, `file_upload` carries only the
+file type (`stl`, `step`, `stp`, `3mf`) and size, and `form_error` carries only a
+fixed code. Never send file names, field values or raw error text to Analytics.
+
 ## Section views and engagement time (22 December 2026)
 
 Measurement version `2026-12-22` counts `section_view` when a section crosses the

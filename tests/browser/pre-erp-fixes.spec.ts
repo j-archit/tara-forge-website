@@ -79,3 +79,19 @@ test("tall phone sections are counted and time heartbeats are gone", async ({ pa
   await services.getByRole("link", { name: /^Learn More about Component batching/ }).click();
   await expect.poll(async () => (await events()).find(event => event[1] === "cta_click")?.[2].destination).toBe("/b2b");
 });
+
+test("screen readers get each testimonial once", async ({ page }) => {
+  await page.goto("/gallery/");
+  const quotes = page.getByText("u/ypiyush22", { exact: true });
+  await expect(quotes).toHaveCount(3);
+  expect(await quotes.evaluateAll(nodes => nodes.filter(node => !node.closest('[aria-hidden="true"]')).length)).toBe(1);
+});
+
+test("small grey text meets the 4.5:1 contrast guideline", async ({ page }) => {
+  for (const path of pages) {
+    await page.goto(path);
+    // slate-500 falls just below 4.5:1 on the page background. The blurred, inert quote form is decorative.
+    expect(await page.locator("p.text-slate-500, span.text-slate-500, div.text-slate-500").evaluateAll(nodes =>
+      nodes.filter(node => !node.closest("[inert]")).map(node => node.textContent)), path).toEqual([]);
+  }
+});

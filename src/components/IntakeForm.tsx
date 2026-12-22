@@ -68,6 +68,7 @@ export function IntakeForm() {
     // This prevents leaking the Pi's Funnel URL and Auth Token to the client
     const RELAY_ENDPOINT = "/api/relay";
 
+    let fileRead = !file;
     try {
       let fileData = null;
       let fileName = null;
@@ -87,6 +88,7 @@ export function IntakeForm() {
         });
 
         fileData = await base64Promise;
+        fileRead = true;
         fileName = file.name;
         fileType = file.type || "application/octet-stream";
       }
@@ -118,7 +120,7 @@ export function IntakeForm() {
       console.error("Submission error:", error);
       alert(`There was an issue sending your design. Please try again or email us directly at ${CONTACT.email}`);
       setState("idle");
-      trackFormStep('form_error', { error: error instanceof Error ? error.message : String(error) });
+      trackFormStep('form_error', { error: fileRead ? 'submission_failed' : 'file_read_failed' });
     }
   };
 

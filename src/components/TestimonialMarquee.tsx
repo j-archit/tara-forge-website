@@ -129,6 +129,8 @@ export function TestimonialMarquee() {
           {displayTestimonials.map((t, idx) => (
             <div
               key={`${t.id}-${idx}`}
+              // The second and third sets only exist for the visual loop.
+              aria-hidden={idx >= testimonials.length || undefined}
               style={{ width: `${layout.cardWidth}px` }}
               className="flex-shrink-0 p-6 lg:p-10 rounded-[2rem] border border-slate-800/60 bg-slate-900/40 backdrop-blur-xl transition-all hover:border-brand-gold/40 hover:bg-slate-900/60 group relative overflow-hidden select-none"
             >

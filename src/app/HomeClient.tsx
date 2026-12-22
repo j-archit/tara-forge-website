@@ -65,37 +65,13 @@ export function ServiceCards() {
                 Learn More<span className="sr-only"> about {item.label}</span>
                 <ArrowRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5" />
               </Link>
-              <span className="text-[10px] font-medium text-slate-500 italic">
+              <span className="text-[10px] font-medium text-slate-400 italic">
                 {item.tag}
               </span>
             </div>
           </motion.div>
         ))}
       </div>
-      </div>
-    </section>
-  );
-}
-
-export function ShopHighlight() {
-  return (
-    <section className="border-y border-slate-800/60 bg-slate-950/30 py-16 sm:py-24">
-      <div className="section-max-width px-6 lg:px-4 text-center">
-        <motion.div {...fadeIn(0.1)}>
-          <h2 className="text-3xl font-semibold text-slate-50 sm:text-4xl">The <span className="celestial-gradient-text">Stellar Collection</span></h2>
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base text-slate-400 lg:text-lg text-center">
-            Every artifact in our collection is crafted with intention. We don&apos;t just print; we optimize for beauty, strength, and a professional finish you&apos;ll love to hold.
-          </p>
-          <div className="mt-10">
-            <a
-              href="/shop"
-              onClick={() => trackCTA('browse_shop_home', '/shop')}
-              className="inline-flex items-center gap-2 rounded-full bg-slate-800 px-8 py-3.5 text-sm font-semibold text-slate-100 shadow-xl transition-all hover:bg-brand-gold hover:text-slate-950 hover:scale-105"
-            >
-              Preview the Collection
-            </a>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

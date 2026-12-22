@@ -6,13 +6,14 @@ import { createHash } from "node:crypto";
 const read = path => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
 // Approved source fingerprints; also work in shallow CI checkouts.
 // Includes B2B entry points and the proposed no-file CTA/loading changes for visual review.
+// Home, Shop and Footer use slate-400 small text since 22 December 2026; the unused ShopHighlight is gone.
 const baseline = {
-  "src/app/page.tsx": "37d84ea11890924901208b2bbfe30bd9850053a60b56a7ce7ab966551703e160",
-  "src/app/HomeClient.tsx": "ba523805df9d3cf79b7d44e21e5fc611d42dcdb1aa157c6413a94b1a23b74427",
-  "src/app/shop/ShopClient.tsx": "b1a8294e8b994642521421b62dfa31977af1316a16bb764c366ff9baaf5f0fe8",
-  "src/components/CelestialBackground.tsx": "7012b6fc0bc384117136dbec420c46e2c17b0ddf9012f25c2fcaecc944bdade2",
+  "src/app/page.tsx": "9b426b01fa861d92389131294db960df4ef17b0de80d53e8e354930f4061a26e",
+  "src/app/HomeClient.tsx": "01c8ff1d42b0d16db4b34de7bd9352ea585564c7fb2d7e6daa5b474074d694b8",
+  "src/app/shop/ShopClient.tsx": "8917d3c790b6087e76912dcf8a890c7a4992bed62cacab9de9a79aa38cfec34b",
+  "src/components/CelestialBackground.tsx": "706c689fad5b3809726ffa38e6f3c6a54ade5ab3b40d487764b6a5516d1db521",
   "src/components/FAQSection.tsx": "f9860c192c62f80a394e1c994b88a4d83704a93b93d5d9dc25df304d07bebbf8",
-  "src/components/Footer.tsx": "21e431100d8da50a7d534fa3e1d751990f21cf044088e1aa34162c6f217c464f",
+  "src/components/Footer.tsx": "7baba510dff8351748861fb6b28ac7fa441c2cc2ea03ae62000156e3641d5629",
   "src/app/globals.css": "2a1226f4b1913ff2fac0aa38376b486130b760479294fc1c54558e10e429f3cb",
 };
 const fingerprint = value => createHash("sha256").update(value).digest("hex");

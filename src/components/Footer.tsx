@@ -43,7 +43,7 @@ export function Footer() {
                 <h2 className="text-sm font-bold uppercase tracking-[0.25em] text-brand-gold">
                   TaraForge3D
                 </h2>
-                <p className="mt-1 text-xs font-semibold text-slate-500 tracking-wider">
+                <p className="mt-1 text-xs font-semibold text-slate-400 tracking-wider">
                   Your Idea, in 3D ✶
                 </p>
               </div>
@@ -102,7 +102,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-20 pt-8 border-t border-slate-800/40 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-slate-500 font-light">
+          <p className="text-xs text-slate-400 font-light">
             © {process.env.BUILD_YEAR} TaraForge3D. Crafted in India.
           </p>
         </div>

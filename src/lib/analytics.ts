@@ -92,7 +92,9 @@ export const trackNavigation = (linkLabel: string, fromPath: string) => {
 
 // 5. Form Funnel
 export type FormStep = 'form_start' | 'field_focus' | 'field_filled' | 'form_submit' | 'form_success' | 'form_error';
-export const trackFormStep = (step: FormStep, params?: { field?: string; error?: string }) => {
+// Fixed codes only: raw error text can contain file names, addresses or server details.
+export type FormErrorCode = 'file_read_failed' | 'submission_failed';
+export const trackFormStep = (step: FormStep, params?: { field?: string; error?: FormErrorCode }) => {
   trackEvent("form_funnel", "conversion", step, undefined, params);
 };
 
@@ -117,8 +119,10 @@ export const trackSocialClick = (platform: string) => {
 };
 
 // 10. File Uploads
+// Customer file names never leave the browser through analytics; only a known file type and the size do.
 export const trackFileUpload = (fileName: string, fileSizeMb: number) => {
-  trackEvent("file_upload", "engagement", fileName, fileSizeMb);
+  const type = /\.(stl|step|stp|3mf)$/i.exec(fileName)?.[1].toLowerCase() ?? "other";
+  trackEvent("file_upload", "engagement", type, fileSizeMb);
 };
 
 // 11. Mobile Menu

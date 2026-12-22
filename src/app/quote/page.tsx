@@ -78,7 +78,7 @@ export default function QuotePage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-slate-100">Personalized Support</h3>
-                    <p className="mt-1 text-sm text-slate-500 leading-relaxed">{QUOTE_RESPONSE_TIME} We&apos;ll confirm what is needed to finalise your quote.</p>
+                    <p className="mt-1 text-sm text-slate-400 leading-relaxed">{QUOTE_RESPONSE_TIME} We&apos;ll confirm what is needed to finalise your quote.</p>
                   </div>
                 </div>
 
@@ -88,7 +88,7 @@ export default function QuotePage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-slate-100">Design Confidentiality</h3>
-                    <p className="mt-1 text-sm text-slate-500 leading-relaxed">Your files are for production review only and never shared with external parties.</p>
+                    <p className="mt-1 text-sm text-slate-400 leading-relaxed">Your files are for production review only and never shared with external parties.</p>
                   </div>
                 </div>
 
@@ -98,7 +98,7 @@ export default function QuotePage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-slate-100">Attention to Detail</h3>
-                    <p className="mt-1 text-sm text-slate-500 leading-relaxed">We optimize your design for the best finish and strength based on how you plan to use it.</p>
+                    <p className="mt-1 text-sm text-slate-400 leading-relaxed">We optimize your design for the best finish and strength based on how you plan to use it.</p>
                   </div>
                 </div>
               </div>

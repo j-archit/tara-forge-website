@@ -56,19 +56,20 @@ export const CelestialBackground = () => {
   const [stars, setStars] = React.useState<{id: number, top: string, left: string, duration: number, delay: number, scale: number, isGolden: boolean}[]>([]);
 
   React.useEffect(() => {
-    // Generate static constellation stars with random twinkles
-    setStars(constellationPoints.map((p) => ({
-      id: p.id,
-      top: `${p.y}%`,
-      left: `${p.x}%`,
-      duration: 2 + Math.random() * 3,
-      delay: Math.random() * 5,
-      scale: p.scale,
-      isGolden: p.isGolden ?? false
-    })));
-
     // Delay non-critical background decor to prioritize LCP rendering
-    const timer = setTimeout(() => setMounted(true), 100);
+    const timer = setTimeout(() => {
+      // Generate static constellation stars with random twinkles
+      setStars(constellationPoints.map((p) => ({
+        id: p.id,
+        top: `${p.y}%`,
+        left: `${p.x}%`,
+        duration: 2 + Math.random() * 3,
+        delay: Math.random() * 5,
+        scale: p.scale,
+        isGolden: p.isGolden ?? false
+      })));
+      setMounted(true);
+    }, 100);
     return () => clearTimeout(timer);
   }, []);
 

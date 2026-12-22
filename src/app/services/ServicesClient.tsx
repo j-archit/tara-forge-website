@@ -156,7 +156,7 @@ export default function ServicesClient() {
              <p className="text-slate-400 text-sm max-w-2xl mx-auto leading-relaxed mb-8">
                We use only professionally sourced filaments—PLA for high-detail aesthetics and PETG for rugged industrial parts. Every print is manually inspected and hand-finished to ensure it meets our standards for precision and surface quality before shipping.
              </p>
-             <div className="flex flex-wrap justify-center gap-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+             <div className="flex flex-wrap justify-center gap-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">
                <span className="px-4 py-2 rounded-full border border-white/5">PLA+ Precision</span>
                <span className="px-4 py-2 rounded-full border border-white/5">Industrial PETG</span>
                <span className="px-4 py-2 rounded-full border border-white/5">High-Stiffness PETG</span>

@@ -134,7 +134,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-brand-gold">{point.title}</h3>
-                      <p className="mt-1 text-sm text-slate-500">{point.desc}</p>
+                      <p className="mt-1 text-sm text-slate-400">{point.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -167,7 +167,7 @@ export default function HomePage() {
                     <span className="text-[8px] font-bold uppercase tracking-widest text-brand-gold/70 leading-tight">Complex Assembly</span>
                   </div>
                 </div>
-                <p className="text-[10px] text-slate-500 font-light italic">*Featured model printed for personal use</p>
+                <p className="text-[10px] text-slate-400 font-light italic">*Featured model printed for personal use</p>
               </div>
             </div>
           </div>

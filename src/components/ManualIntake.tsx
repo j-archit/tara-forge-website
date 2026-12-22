@@ -104,7 +104,7 @@ export function ManualIntake() {
               <MessageSquare className="w-3.5 h-3.5" />
             </a>
           </div>
-          <p className="text-[10px] text-slate-500 italic">{QUOTE_RESPONSE_TIME}</p>
+          <p className="text-[10px] text-slate-400 italic">{QUOTE_RESPONSE_TIME}</p>
         </div>
       </div>
     </motion.div>

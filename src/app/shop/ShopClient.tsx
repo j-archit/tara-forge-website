@@ -70,7 +70,7 @@ export default function ShopClient() {
 
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 break-words">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 break-words">
                       {product.category}
                     </span>
                     <span className="text-sm font-bold text-brand-gold">
@@ -106,19 +106,19 @@ export default function ShopClient() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             <div className="text-center">
               <p className="text-sm font-bold text-brand-gold">Custom Batches</p>
-              <p className="text-[10px] text-slate-500 uppercase tracking-widest mt-1">Quantity confirmed in quote</p>
+              <p className="text-[10px] text-slate-400 uppercase tracking-widest mt-1">Quantity confirmed in quote</p>
             </div>
             <div className="text-center border-l border-slate-800">
               <p className="text-sm font-bold text-brand-gold">Custom Finishes</p>
-              <p className="text-[10px] text-slate-500 uppercase tracking-widest mt-1">Hand-inspected quality</p>
+              <p className="text-[10px] text-slate-400 uppercase tracking-widest mt-1">Hand-inspected quality</p>
             </div>
             <div className="text-center border-l border-slate-800">
               <p className="text-sm font-bold text-brand-gold">Secure Packaging</p>
-              <p className="text-[10px] text-slate-500 uppercase tracking-widest mt-1">Stellar protection</p>
+              <p className="text-[10px] text-slate-400 uppercase tracking-widest mt-1">Stellar protection</p>
             </div>
             <div className="text-center border-l border-slate-800">
               <p className="text-sm font-bold text-brand-gold">Pan-India Shipping</p>
-              <p className="text-[10px] text-slate-500 uppercase tracking-widest mt-1">Direct from Bangalore to all India</p>
+              <p className="text-[10px] text-slate-400 uppercase tracking-widest mt-1">Direct from Bangalore to all India</p>
             </div>
           </div>
         </div>

@@ -84,11 +84,11 @@ export function TeamClient() {
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-4">
-                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-500 group/link cursor-default">
+                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-400 group/link cursor-default">
                         <Chip className="w-4 h-4 text-brand-gold" />
                         <span>Hardware Engineering</span>
                      </div>
-                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-500 group/link cursor-default">
+                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-400 group/link cursor-default">
                         <Cpu className="w-4 h-4 text-blue-400" />
                         <span>Embedded Systems</span>
                      </div>
@@ -115,19 +115,19 @@ export function TeamClient() {
               <div className="grid gap-6 sm:grid-cols-2">
                 <div className="p-5 rounded-2xl bg-slate-900/50 border border-slate-800">
                   <h4 className="text-sm font-bold uppercase tracking-wider text-brand-gold mb-2">Technical Rigor</h4>
-                  <p className="text-xs text-slate-500 leading-relaxed">Applying an engineer&apos;s attention to detail to every print and prototype we forge.</p>
+                  <p className="text-xs text-slate-400 leading-relaxed">Applying an engineer&apos;s attention to detail to every print and prototype we forge.</p>
                 </div>
                 <div className="p-5 rounded-2xl bg-slate-900/50 border border-slate-800">
                   <h4 className="text-sm font-bold uppercase tracking-wider text-brand-gold mb-2">Open Access</h4>
-                  <p className="text-xs text-slate-500 leading-relaxed">From students to engineers, we offer the same path to high-end additive manufacturing.</p>
+                  <p className="text-xs text-slate-400 leading-relaxed">From students to engineers, we offer the same path to high-end additive manufacturing.</p>
                 </div>
                 <div className="p-5 rounded-2xl bg-slate-900/50 border border-slate-800">
                   <h4 className="text-sm font-bold uppercase tracking-wider text-brand-gold mb-2">Local Synergy</h4>
-                  <p className="text-xs text-slate-500 leading-relaxed">Bridging global engineering standards with local convenience and personal care.</p>
+                  <p className="text-xs text-slate-400 leading-relaxed">Bridging global engineering standards with local convenience and personal care.</p>
                 </div>
                 <div className="p-5 rounded-2xl bg-slate-900/50 border border-slate-800">
                   <h4 className="text-sm font-bold uppercase tracking-wider text-brand-gold mb-2">Future Ready</h4>
-                  <p className="text-xs text-slate-500 leading-relaxed">Continuously expanding our machine fleet and material portfolio for new challenges.</p>
+                  <p className="text-xs text-slate-400 leading-relaxed">Continuously expanding our machine fleet and material portfolio for new challenges.</p>
                 </div>
               </div>
             </motion.div>
