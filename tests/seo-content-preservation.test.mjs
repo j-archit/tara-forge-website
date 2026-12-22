@@ -9,9 +9,10 @@ import { createHash } from "node:crypto";
 // The two gallery fingerprints include the intentional project-modal preview.
 // Includes business links, responsive images and proposed loading/no-file copy updates.
 // GalleryCard includes the December audit fixes proposed for visual review.
+// Services and Gallery include the pre-ERP fixes: heading visible before hydration, quote-page CTA.
 const approved = {
-  "src/app/services/ServicesClient.tsx": "8743d39922d093b7125290438a01d3cfabcc85b66c3cd856d1a42451c8278394",
-  "src/app/gallery/GalleryClient.tsx": "320594f4c0e7bf55b7043030f6ab90d743e43c1005213caf3334a39db4362710",
+  "src/app/services/ServicesClient.tsx": "9dedd7eca20987179ce4b9d572a90d018d571a70516d47556dc7b2173ba428c6",
+  "src/app/gallery/GalleryClient.tsx": "d86dd552f5f9172bd788443feb25e2d666b241e3e7381b27a9bb467dd77c6be6",
   "src/app/gallery/GalleryCard.tsx": "2e9101ba330bd3a53e82683a4491778139845d27e75bdf672b59c0fee43f0667",
   "src/app/team/TeamClient.tsx": "15b02dfba1c11732b3fea7d49a13469fc21b4145f62d509a5a6abe952cd9f9e2",
   "src/app/shipping-returns/page.tsx": "9dca44c542631d1e0a6b4ea23884931a45202eb4c61ea723cd097d8447c4a875",

@@ -8,7 +8,6 @@ import { Footer } from "@/components/Footer";
 import { fadeIn } from "@/lib/animations";
 import { TestimonialMarquee } from "@/components/TestimonialMarquee";
 import { trackCTA } from "@/lib/analytics";
-import { CONTACT } from "@/data/siteContent";
 
 import { galleryItems } from "@/data/gallery";
 import { GalleryCard } from "./GalleryCard";
@@ -72,13 +71,13 @@ export default function GalleryClient() {
           <motion.div {...fadeIn(0.1)}>
             <h2 className="text-3xl font-semibold text-slate-50 mb-6">Ready to start your next project?</h2>
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
-              <a
-                href={`mailto:${CONTACT.email}`}
-                onClick={() => trackCTA('get_quote_gallery', `mailto:${CONTACT.email}`)}
+              <Link
+                href="/quote"
+                onClick={() => trackCTA('get_quote_gallery', '/quote')}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold px-8 py-3 text-base font-semibold text-slate-950 shadow-[var(--brand-glow-gold)] transition hover:bg-brand-gold-bright hover:scale-105"
               >
                 Get a Quote Now
-              </a>
+              </Link>
               <Link href="/b2b" onClick={() => trackCTA("gallery_business_cta", "/b2b")} className="inline-flex min-h-12 items-center justify-center rounded-full border border-brand-gold/60 bg-slate-900/50 px-8 py-3 text-base font-semibold text-slate-100 transition-colors hover:border-brand-gold hover:bg-slate-800/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
                 Business & event orders
               </Link>

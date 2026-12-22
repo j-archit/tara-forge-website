@@ -7,8 +7,6 @@ import { trackNavigation, trackSocialClick } from "@/lib/analytics";
 import { CONTACT, NATIONWIDE_SERVICE_NOTICE } from "@/data/siteContent";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-
   const footerLinks = {
     explore: [
       { label: "Services", href: "/services" },
@@ -105,7 +103,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-20 pt-8 border-t border-slate-800/40 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-slate-500 font-light">
-            © {currentYear} TaraForge3D. Crafted in India.
+            © {process.env.BUILD_YEAR} TaraForge3D. Crafted in India.
           </p>
         </div>
       </div>

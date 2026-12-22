@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
    * to GitHub Pages or any static host.
    */
   output: "export",
+  // Fixed at build time so exported HTML and browser hydration always agree.
+  env: { BUILD_YEAR: String(new Date().getFullYear()) },
   agentRules: false,
   images: {
     /**

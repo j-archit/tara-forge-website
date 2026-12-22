@@ -1,6 +1,6 @@
 export const GA_MEASUREMENT_ID = "G-C0HLNVX14Q";
 export const ANALYTICS_OPTOUT_KEY = "taraforge.analytics.disabled";
-export const MEASUREMENT_VERSION = "2026-12-15";
+export const MEASUREMENT_VERSION = "2026-12-22";
 
 export const isProductionAnalyticsHost = (hostname: string) =>
   hostname === "taraforge3d.in" || hostname === "www.taraforge3d.in";
@@ -131,12 +131,7 @@ export const trackScrollDepth = (percent: number) => {
   trackEvent("scroll_depth", "engagement", `${percent}%`, percent);
 };
 
-// 13. Time on Page
-export const trackTimeOnPage = (seconds: number, path: string) => {
-  trackEvent("time_on_page", "engagement", path, seconds);
-};
-
-// 14. Global Click Heatmap
+// 13. Global Click Heatmap
 export const trackClickHeatmap = (tag: string, text: string, id: string, trackData: string, x: number, y: number, path: string) => {
   trackEvent("click_heatmap", "interaction", trackData || tag, undefined, {
     element_tag: tag,

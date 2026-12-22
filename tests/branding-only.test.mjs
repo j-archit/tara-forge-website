@@ -21,10 +21,19 @@ test("public pages retain their approved presentation, including the new home he
   for (const path of ["src/app/page.tsx", "src/app/HomeClient.tsx", "src/app/shop/ShopClient.tsx", "src/components/CelestialBackground.tsx", "src/components/FAQSection.tsx", "src/components/Footer.tsx"]) {
     const source = path === "src/components/Footer.tsx" ? read(path)
       .replace('className="flex min-h-16 items-center gap-4"', 'className="flex items-center gap-4"')
-      .replace('<Logo size={32} className="h-8 w-auto shrink-0 drop-shadow-[var(--brand-glow-gold)]" />', '<Logo size={64} className="drop-shadow-[var(--brand-glow-gold)]" />') : read(path)
+      .replace('<Logo size={32} className="h-8 w-auto shrink-0 drop-shadow-[var(--brand-glow-gold)]" />', '<Logo size={64} className="drop-shadow-[var(--brand-glow-gold)]" />')
+      // The copyright year is now fixed at build time so hydration cannot mismatch.
+      .replace('export function Footer() {\n', 'export function Footer() {\n  const currentYear = new Date().getFullYear();\n\n')
+      .replace('{process.env.BUILD_YEAR}', '{currentYear}') : read(path)
       // Proposed December audit labels; retain the original presentation fingerprint.
       .replace('aria-label="Explore Custom Print Gallery and portfolio"', 'aria-label="Explore our custom 3D print gallery and portfolio"')
-      .replace('Learn More<span className="sr-only"> about {item.label}</span>', 'Learn More');
+      .replace('Learn More<span className="sr-only"> about {item.label}</span>', 'Learn More')
+      // December behaviour fixes: real link destinations and a heading visible before hydration.
+      .replace(`trackCTA('learn_more_service', item.href ?? "/services")`, "trackCTA('learn_more_service', item.label)")
+      .replace('import { SHOP_NOTICE }', 'import { CONTACT, SHOP_NOTICE }')
+      .replace('<motion.div {...fadeIn(0.05)} initial={false}>', '<motion.div {...fadeIn(0.05)}>')
+      .replace(`<Link\n              href="/b2b"\n              onClick={() => trackCTA('request_batch_quote', '/b2b')}`, "<a\n              href={`mailto:${CONTACT.email}`}\n              onClick={() => trackCTA('request_batch_quote', `mailto:${CONTACT.email}`)}")
+      .replace('Request Batch Quote\n            </Link>', 'Request Batch Quote\n            </a>');
     assert.equal(fingerprint(source), baseline[path], path);
   }
 });

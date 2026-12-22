@@ -89,6 +89,8 @@ test.describe('mobile production boundary', () => {
   test('mobile B2B initial load and history navigation initialize one config before custom events', async ({ page }) => {
     await productionPreview(page);
     await page.goto('https://taraforge3d.in/b2b/');
+    // Reading a section supplies the first custom event; there is no timed heartbeat.
+    await page.locator('#b2b-offerings').evaluate(section => section.scrollIntoView({ block: 'center' }));
     const initialQueue = await page.waitForFunction(() => {
       const queue = (window as unknown as { dataLayer?: ArrayLike<unknown>[] }).dataLayer;
       return queue?.some(command => Array.from(command)[0] === 'event') ? queue : null;

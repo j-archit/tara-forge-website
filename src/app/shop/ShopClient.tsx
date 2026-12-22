@@ -10,7 +10,7 @@ import { Logo } from "@/components/Logo";
 import { fadeIn } from "@/lib/animations";
 import { trackProductInterest, trackCTA } from "@/lib/analytics";
 import { products } from "@/data/products";
-import { CONTACT, SHOP_NOTICE } from "@/data/siteContent";
+import { SHOP_NOTICE } from "@/data/siteContent";
 import { productInquiryHref } from "@/lib/contact";
 
 export default function ShopClient() {
@@ -21,7 +21,7 @@ export default function ShopClient() {
       {/* Header */}
       <section id="main-content" tabIndex={-1} className="relative overflow-hidden pt-16 pb-4 sm:pt-20 sm:pb-6 lg:pt-24 lg:pb-8">
         <div className="section-max-width px-6 lg:px-4">
-          <motion.div {...fadeIn(0.05)}>
+          <motion.div {...fadeIn(0.05)} initial={false}>
             <h1 className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-4xl font-semibold tracking-tight text-slate-50 sm:text-5xl lg:text-6xl mb-8">
               The <span className="celestial-gradient-text">Shop</span>
               <span className="inline-flex items-center rounded-full border border-brand-gold/30 bg-brand-gold/10 px-4 py-1.5 text-sm sm:text-base font-semibold text-brand-gold shadow-[0_0_20px_rgba(201,168,76,0.15)]">
@@ -135,13 +135,13 @@ export default function ShopClient() {
             <p className="text-slate-400 text-sm mb-8 max-w-xl mx-auto">
               Planning a repeat run for a project or retail need? Tell us the quantity and requirements so we can quote the price, production time, and any custom branding.
             </p>
-            <a
-              href={`mailto:${CONTACT.email}`}
-              onClick={() => trackCTA('request_batch_quote', `mailto:${CONTACT.email}`)}
+            <Link
+              href="/b2b"
+              onClick={() => trackCTA('request_batch_quote', '/b2b')}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold px-10 py-4 text-sm font-bold text-slate-950 shadow-[var(--brand-glow-gold)] transition hover:bg-brand-gold-bright hover:scale-105 active:scale-95"
             >
               Request Batch Quote
-            </a>
+            </Link>
           </motion.div>
         </div>
       </section>

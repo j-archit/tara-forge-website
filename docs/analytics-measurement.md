@@ -112,3 +112,14 @@ A missing page view in aggregate reports alone does not establish an application
 bug; blocked requests, browser lifecycle and GA-owned history processing remain
 outside this stub's observations. Keep automatic enhanced measurement as the owner
 until an independent, reproducible defect warrants a different implementation.
+
+## Section views and engagement time (22 December 2026)
+
+Measurement version `2026-12-22` counts `section_view` when a section crosses the
+middle of the viewport. Earlier versions needed half of the section to be visible
+at once, which sections taller than two phone screens could never reach. Expect
+section-view counts to rise at this version; do not compare them across it.
+
+The custom `time_on_page` event, sent every 15 seconds, has been removed. Use GA4's
+own engagement time instead. `learn_more_service` CTA clicks now record the link
+destination rather than the service name.

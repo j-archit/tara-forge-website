@@ -11,8 +11,7 @@ import {
   trackContactIntent,
   trackClickHeatmap, 
   trackScrollDepth, 
-  trackSectionView, 
-  trackTimeOnPage 
+  trackSectionView
 } from "@/lib/analytics";
 
 const subscribeToBrowserPolicy = () => () => {};
@@ -94,8 +93,10 @@ function AnalyticsInner() {
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: "0px",
-      threshold: 0.5 // Trigger when 50% in view
+      // Count a section when it crosses the middle of the viewport. A visible-area
+      // ratio can never be reached by sections taller than the screen on phones.
+      rootMargin: "-50% 0px -50% 0px",
+      threshold: 0
     };
 
     const sectionObserver = new IntersectionObserver((entries) => {
@@ -118,18 +119,6 @@ function AnalyticsInner() {
       sectionObserver.disconnect();
     };
   }, [pathname]); // Re-observe when route changes
-
-  // 5. Time on Page Heartbeat
-  useEffect(() => {
-    let seconds = 0;
-    const interval = setInterval(() => {
-      if (document.visibilityState !== "visible") return;
-      seconds += 15; // Track every 15s
-      trackTimeOnPage(seconds, window.location.pathname);
-    }, 15000);
-
-    return () => clearInterval(interval);
-  }, [pathname]);
 
   return null;
 }

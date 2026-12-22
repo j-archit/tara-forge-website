@@ -35,7 +35,7 @@ export default function ServicesClient() {
       {/* Hero */}
       <section id="main-content" tabIndex={-1} className="relative overflow-hidden pt-20 pb-12 lg:pt-32 lg:pb-20 bg-slate-950/20">
         <div className="section-max-width px-6 lg:px-4">
-          <motion.div {...fadeIn(0.05)} className="max-w-3xl">
+          <motion.div {...fadeIn(0.05)} initial={false} className="max-w-3xl">
             <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl mb-6">
               Specialized <span className="celestial-gradient-text">Capabilities</span>
             </h1>
