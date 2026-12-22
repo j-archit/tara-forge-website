@@ -12,9 +12,10 @@ import { createHash } from "node:crypto";
 // Services and Gallery include the pre-ERP fixes: heading visible before hydration, quote-page CTA.
 // Small slate-500 text became slate-400 for contrast on 22 December 2026.
 // Services lists TPU as a per-job option, added at Archit's request on 22 December 2026.
+// A single PETG label replaces Industrial PETG and High-Stiffness PETG, at Archit's request.
 // Quote uses the static QuoteBackdrop artwork; its rendered appearance is unchanged.
 const approved = {
-  "src/app/services/ServicesClient.tsx": "a7b03cf8bcebdd86e5d3e85c5d3b761a29a406d6b26a474cf87bd744022e70c0",
+  "src/app/services/ServicesClient.tsx": "61e2ea12d731c92b39ae99339fa545b653f2e8a7b0f69ee9f65f92c33e5750e7",
   "src/app/gallery/GalleryClient.tsx": "d86dd552f5f9172bd788443feb25e2d666b241e3e7381b27a9bb467dd77c6be6",
   "src/app/gallery/GalleryCard.tsx": "2e9101ba330bd3a53e82683a4491778139845d27e75bdf672b59c0fee43f0667",
   "src/app/team/TeamClient.tsx": "4a089c0fba79a82867fd5f9ea292678c682a224ed369e7664001ad15ba9ce799",
